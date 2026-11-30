@@ -8,6 +8,7 @@
 
 <section class="card">
   {% for para in site.bio %}<p>{{ para | t }}</p>{% endfor %}
+  {% if site.cv_pdf %}<p><a class="btn" href="{{ root }}{{ site.cv_pdf }}" target="_blank">{{ t("Download my CV (PDF)", "माझा CV डाउनलोड करा (PDF)") }}</a></p>{% endif %}
   <h3>{{ t("Research interests", "संशोधनाचे विषय") }}</h3>
   <ul>{% for i in site.interests %}<li>{{ i | t }}</li>{% endfor %}</ul>
 </section>

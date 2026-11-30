@@ -1,0 +1,191 @@
+% ------------------------------------------------------------------
+% Academic CV: Arvind R. Pagire (postdoc / research scientist roles)
+% Overleaf: upload this one file, Menu -> Compiler: pdfLaTeX (XeLaTeX also works).
+% ATS-friendly by design: one column, standard section names, no tables,
+% no icons, no images, real selectable text.
+%
+% Referees: \refereestrue  -> full referee details (application copy)
+%           \refereesfalse -> "available on request" (public website copy)
+% ------------------------------------------------------------------
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}\pdfgentounicode=1   % clean text extraction for ATS
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[margin=1.5cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage{xurl}
+
+\newif\ifreferees
+\refereesfalse            % <- set to \refereestrue for applications
+
+\definecolor{navy}{HTML}{000099}
+\hypersetup{pdftitle={Arvind Pagire - CV},pdfauthor={Arvind R. Pagire},
+  pdfsubject={Curriculum Vitae: Atmospheric Science, AI for Weather and Climate},
+  pdfkeywords={atmospheric science, machine learning, deep learning, weather prediction,
+  extreme rainfall, Indian monsoon, downscaling, hybrid modelling, NeuralGCM, diffusion models}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,topsep=1pt,itemsep=1pt,parsep=0pt}
+
+\newcommand{\entry}[4]{% title, organisation, place, dates
+  \textbf{#1} \hfill #4\par #2, #3\par}
+\newcommand{\me}{\textbf{Pagire, A.}}
+
+\begin{document}
+
+{\centering
+{\LARGE\bfseries Arvind R. Pagire}\par\vspace{3pt}
+Project Scientist-I, Indian Institute of Tropical Meteorology (IITM), Pune, India\par
+Atmospheric Scientist \textbar{} AI/ML for Weather and Climate \textbar{} Extreme Rainfall\par\vspace{2pt}
+Pune, India \textbar{} \href{mailto:arvind.pagire@tropmet.res.in}{arvind.pagire@tropmet.res.in} \textbar{} +91 9767590166\par
+Website: \href{https://arvindrspagire.github.io}{arvindrspagire.github.io} \textbar{}
+ORCID: \href{https://orcid.org/0009-0000-4938-0567}{0009-0000-4938-0567} \textbar{}
+\href{https://scholar.google.com/citations?user=vkmoTSkAAAAJ}{Google Scholar}\par
+}
+
+\section*{Research Summary}
+Atmospheric scientist with 6 years of research experience in extreme rainfall, Indian summer monsoon
+variability and machine learning for weather and climate prediction. My PhD work links monsoon extreme
+rainfall to large-scale drivers (ENSO, MJO) and predicts extreme rainfall circulation days with deep
+learning from reanalysis precursors. At IITM, I fine-tune a hybrid physics-ML global model (NeuralGCM)
+for Indian monsoon rainfall and build generative diffusion downscaling (CorrDiff) to kilometre scales on
+HPC. Operational forecasting experience at the India Meteorological Department (IMD), with first-author
+papers in the International Journal of Climatology and Bulletin of Atmospheric Science and Technology.
+
+\section*{Research Interests}
+AI/ML for weather and climate prediction; hybrid physics-machine learning modelling; statistical and
+generative (diffusion) downscaling; extreme rainfall and Indian summer monsoon variability; ENSO, MJO and
+teleconnections; numerical weather prediction (NWP); short- to medium-range forecasting and forecast verification; climate change projections.
+
+\section*{Education}
+\entry{PhD, Atmospheric Science and Technology (in progress)}{Savitribai Phule Pune University}{Pune}{2023 -- present}
+Research centre: India Meteorological Department, Pune. Thesis: \emph{Extreme rainfall variability over India and its association with large-scale circulation}\par
+\entry{M.Sc., Atmospheric Science}{National Institute of Technology (NIT) Rourkela}{CGPA 7.41}{2018}
+\entry{B.Sc., Physics (Honours) with Mathematics and Statistics}{Savitribai Phule Pune University}{78.16\%}{2016}
+
+\section*{Research Experience}
+\entry{Project Scientist-I}{HPC-AIML Team, Indian Institute of Tropical Meteorology (IITM)}{Pune}{May 2026 -- present}
+\begin{itemize}
+  \item Fine-tuning the NeuralGCM hybrid (physics + machine learning) general circulation model at 0.7\textdegree{}
+        for Indian monsoon precipitation, with staged training (output head, joint, bias correction) and
+        verification against IMERG satellite rainfall.
+  \item Developing generative diffusion downscaling (NVIDIA CorrDiff) from ERA5 and NeuralGCM forecasts to
+        0.25\textdegree{} and 0.1\textdegree{} rainfall over India and Maharashtra; probabilistic verification with RMSE, HSS and CRPS.
+  \item Running large-scale model training and inference on GPU/CPU HPC clusters (PBS) with JAX and PyTorch.
+\end{itemize}
+\entry{Project Scientist-II}{Regional Meteorological Centre, India Meteorological Department (IMD)}{Nagpur}{Jan 2025 -- Apr 2026}
+\begin{itemize}
+  \item Member of the operational team issuing daily weather forecasts and warnings for the Vidarbha region.
+  \item Developed a deep learning (CNN, CNN-LSTM) model that predicts extreme rainfall circulation days over
+        Vidarbha from large-scale reanalysis precursors (paper accepted, Bulletin of Atmospheric Science and Technology).
+  \item Built a gridded potential evapotranspiration (PET) dataset for agrometeorological advisories, wrote
+        standard operating procedures (SOPs) for regional forecasting, and analysed CMIP6 projections under SSP scenarios.
+\end{itemize}
+\entry{Doctoral Researcher}{India Meteorological Department (IMD), Climate Research and Services}{Pune}{May 2023 -- present}
+\begin{itemize}
+  \item Quantified how ENSO-MJO phase combinations modulate monsoon extreme rainfall over India
+        (International Journal of Climatology, 2025; AGU Fall Meeting 2024).
+  \item Built CNN classifiers of widespread rainfall extremes from 70+ years (1951--2023) of reanalysis and
+        gridded rainfall, with class-imbalance handling; 85\% accuracy, outperforming statistical baselines.
+\end{itemize}
+\entry{Research Fellow}{Indian Institute of Remote Sensing (IIRS), ISRO}{Dehradun}{Jan 2022 -- May 2023}
+\begin{itemize}
+  \item Analysed extreme rainfall over the northwestern Himalaya (Uttarakhand, Jammu and Kashmir) with
+        half-hourly IMERG satellite data and simulated selected events with the WRF model.
+\end{itemize}
+\entry{Junior Research Fellow}{India Meteorological Department (IMD)}{Pune}{Jul 2020 -- Jan 2022}
+\begin{itemize}
+  \item Verified the forecast skill of the Monsoon Mission Coupled Forecast System (MMCFS), including ENSO
+        forecasts (Theoretical and Applied Climatology, 2024), and built a verification product for the Regional Climate Centre, Pune.
+\end{itemize}
+
+\section*{Publications}
+\textbf{Peer-reviewed journal articles}
+\begin{enumerate}[leftmargin=1.6em,topsep=1pt,itemsep=1pt]
+  \item \me, Ratna, S. B., Chattopadhyay, R., Sreejith, O. P., \& Acharya, N. (2026). Deep learning-based prediction
+        of extreme rainfall circulation days over Vidarbha using large-scale reanalysis precursors.
+        \emph{Bulletin of Atmospheric Science and Technology} (Springer Nature). Accepted.
+  \item \me, Ratna, S. B., Cherchi, A., Sanap, S. D., \& Sreejith, O. P. (2025). ENSO-MJO interaction and its association
+        with monsoon extreme rainfall events over the Indian region. \emph{International Journal of Climatology}, 45(14),
+        e70093. \href{https://doi.org/10.1002/joc.70093}{doi:10.1002/joc.70093}
+  \item Ratna, S. B., Takle, J., Musale, M., Sharma, T., Sabeerali, C. T., Sreejith, O. P., \me, \& Pillai, P. A. (2024).
+        An assessment of the ENSO forecast skill in the monsoon mission coupled forecast system.
+        \emph{Theoretical and Applied Climatology}, 156, 39. \href{https://doi.org/10.1007/s00704-024-05309-7}{doi:10.1007/s00704-024-05309-7}
+\end{enumerate}
+\textbf{Preprints, articles and reports}
+\begin{enumerate}[leftmargin=1.6em,topsep=1pt,itemsep=1pt,resume]
+  \item \me, Ratna, S. B., Cherchi, A., Sanap, S. D., \& Sreejith, O. P. (2025). Precipitation extremes over the Indian
+        region and its association with ENSO and MJO phases. \emph{ESS Open Archive} (preprint).
+        \href{https://doi.org/10.22541/essoar.174759193.30009214/v1}{\nolinkurl{doi:10.22541/essoar.174759193.30009214/v1}}
+  \item Ratna, S. B., Takle, J., Musale, M., Sharma, T., Sabeerali, C. T., Sreejith, O. P., \me, \& Pillai, P. A. (2025).
+        ENSO phase transitions in observation and Monsoon Mission Coupled Forecasting System. \emph{CLIVAR Exchanges},
+        No. 84, 16--19. \href{https://doi.org/10.36071/clivar.84.2025}{doi:10.36071/clivar.84.2025}
+  \item India Meteorological Department (2023). \emph{Marine Climatological Atlas 1991--2020}. IMD, Pune (Python analysis and graphics).
+\end{enumerate}
+\textbf{Conference presentations}
+\begin{enumerate}[leftmargin=1.6em,topsep=1pt,itemsep=1pt,resume]
+  \item \me, Ratna, S. B., Cherchi, A., Sanap, S. D., \& Sreejith, O. P. (2024). Precipitation extremes and their
+        association with ENSO-MJO phases. \emph{AGU Fall Meeting 2024}, Washington, D.C.
+  \item \me, Ratna, S. B., Chattopadhyay, R., \& Sreejith, O. P. (2024). Deep learning algorithm for classification of
+        widespread rainfall extremes in the Vidarbha region. \emph{STIPMEX-2024}.
+  \item \me, Ratna, S. B., \& Sreejith, O. P. (2023). Machine learning for the identification of extreme rainfall days
+        using mean sea level pressure and geopotential height anomalies in the Vidarbha region. \emph{TROPMET 2023}.
+  \item \me, \& Singh, C. (2023). Diurnal variation of extreme rainfall events over Jammu and Kashmir using the
+        IMERG V6 dataset. \emph{National Symposium on Climate Services for Health}.
+  \item \me, \& Singh, C. (2022). Extreme rainfall events over the Uttarakhand region (2000--2021) using satellite
+        data. \emph{National Seminar on Recent Trends in Geospatial Technology}, IIRS Dehradun.
+\end{enumerate}
+
+\section*{Technical Skills}
+\textbf{Programming:} Python (NumPy, pandas, xarray, Dask, scikit-learn), Fortran, C/C++, Bash, MATLAB, GrADS, Git\par
+\textbf{Machine learning:} PyTorch, TensorFlow/Keras, JAX; CNN, CNN-LSTM, Transformers, diffusion models;
+transfer learning, fine-tuning, hyperparameter tuning, cross-validation\par
+\textbf{Statistics:} hypothesis testing, regression, probabilistic forecasting, composite and significance analysis, bias correction\par
+\textbf{Weather and climate models:} NeuralGCM, NVIDIA CorrDiff (Earth-2), WRF, MMCFS, ECMWF IFS, CMIP6\par
+\textbf{Data:} ERA5 reanalysis, IMERG, IMD gridded rainfall, NetCDF, GRIB; forecast verification (HSS, CRPS, RMSE, ETS)\par
+\textbf{Computing:} Linux, HPC clusters (PBS, GPU), Docker, GitHub Actions, automated data pipelines
+
+\section*{Selected Projects}
+\begin{itemize}
+  \item \textbf{Experimental AI rainfall forecast for Maharashtra} (independent, 2026): automated daily pipeline that
+        runs a deep learning model on ECMWF IFS inputs and publishes taluka-level rain forecasts for days 1--6,
+        calibrated and tested on 2024--2025 hindcasts (\href{https://arvindrspagire.github.io/forecast/}{arvindrspagire.github.io/forecast}).
+  \item \textbf{Bilingual weather communication} (independent, 2025--present): daily Marathi weather analysis, upper-air
+        (Skew-T) diagnostics and articles for farmers and the public.
+\end{itemize}
+
+\section*{Teaching, Training and Outreach}
+\begin{itemize}
+  \item Tutor, \emph{Climate Data Analysis and Visualization with Python}, IMD Pune, Sep 2023 (20+ participants).
+  \item Resource person, \emph{Training on Seasonal Prediction to Operational Services in South Asia}, IMD Pune, Dec 2023.
+  \item Trainer, hands-on training on the Decision Support System (DSS) for forecasters.
+  \item Invited talk on weather forecast terminology, State Disaster Management Authority and RMC Nagpur, Amravati.
+\end{itemize}
+
+\section*{Awards and Certifications}
+\begin{itemize}
+  \item Qualified IIT JAM 2016 (national entrance examination, IIT Madras).
+  \item Master in Artificial Intelligence and Machine Learning, Inside AIML (Dec 2022 -- Sep 2023).
+  \item Training on AI/ML for Atmosphere-Ocean Applications, IITM Pune (2021).
+\end{itemize}
+
+\ifreferees
+\section*{Referees}
+\textbf{Dr.\ Satyaban B. Ratna}, Scientist-E, India Meteorological Department, Pune. satyaban14@gmail.com\par
+\textbf{Dr.\ O. P. Sreejith}, Scientist-F, Head, Climate Monitoring and Prediction Group, IMD Pune. sreejith.op@gmail.com\par
+\fi
+
+\end{document}

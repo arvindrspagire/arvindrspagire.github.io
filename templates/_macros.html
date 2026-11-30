@@ -64,6 +64,7 @@
 
 {% macro profile_links(site, cls="") -%}
 <p class="profile-links {{ cls }}">
+  {% if site.cv_pdf %}<a class="pl" href="/{{ site.cv_pdf }}" target="_blank">{{ icon("doi") }}<span>{{ t("CV (PDF)", "CV (PDF)") }}</span></a>{% endif %}
   {% if site.contact.scholar %}<a class="pl" href="{{ site.contact.scholar }}" rel="noopener" target="_blank">{{ icon("scholar") }}<span>Google Scholar</span></a>{% endif %}
   {% if site.contact.orcid %}<a class="pl" href="{{ site.contact.orcid }}" rel="noopener" target="_blank">{{ icon("orcid") }}<span>ORCID</span></a>{% endif %}
   {% if site.contact.github %}<a class="pl" href="{{ site.contact.github }}" rel="noopener" target="_blank">{{ icon("github") }}<span>GitHub</span></a>{% endif %}

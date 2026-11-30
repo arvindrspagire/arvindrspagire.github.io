@@ -37,6 +37,8 @@ bio:
 interests:
   - {en: "Applications of AI in weather sciences", mr: "हवामान विज्ञानात AI चे उपयोग"}
   - {en: "Hybrid models: physics-based models with machine learning", mr: "हायब्रिड मॉडेलिंग: भौतिकी-आधारित मॉडेल + मशीन लर्निंग"}
+  - {en: "Statistical and generative (diffusion) downscaling", mr: "सांख्यिकीय व जनरेटिव्ह (डिफ्युजन) डाउनस्केलिंग"}
+  - {en: "Extreme rainfall and Indian summer monsoon variability", mr: "अतिवृष्टी आणि भारतीय उन्हाळी मान्सूनची परिवर्तनशीलता"}
   - {en: "Short-range prediction", mr: "अल्पकालीन अंदाज"}
   - {en: "Teleconnection studies",
      mr: "दूरसंबंध अभ्यास"}
@@ -88,13 +90,19 @@ education:
 
 skills:
   - group: {en: "Programming", mr: "प्रोग्रामिंग"}
-    items: ["Python", "C", "C++", "Fortran"]
-  - group: {en: "Models and tools", mr: "मॉडेल व साधने"}
-    items: ["WRF", "MATLAB", "GrADS"]
+    items: ["Python", "xarray", "pandas", "scikit-learn", "Fortran", "C / C++", "Bash", "MATLAB", "GrADS", "Git"]
   - group: "AI / ML"
-    items: ["CNN", "CNN-LSTM", "RNN"]
-  - group: {en: "Platforms", mr: "प्लॅटफॉर्म"}
-    items: ["Linux / UNIX", "Windows"]
+    items: ["PyTorch", "TensorFlow / Keras", "JAX", "CNN", "CNN-LSTM", "Transformers", "Diffusion models", "Transfer learning"]
+  - group: {en: "Weather and climate models", mr: "हवामान मॉडेल"}
+    items: ["NeuralGCM", "NVIDIA CorrDiff", "WRF", "MMCFS", "ECMWF IFS", "CMIP6"]
+  - group: {en: "Data and verification", mr: "माहिती व पडताळणी"}
+    items: ["ERA5", "IMERG", "IMD gridded rainfall", "NetCDF / GRIB", "HSS", "CRPS", "RMSE"]
+  - group: {en: "Computing", mr: "संगणन"}
+    items: ["Linux", "HPC (PBS, GPU)", "Docker", "GitHub Actions"]
+
+# CV shown in the menu and on the About page (source: cv/Arvind_Pagire_CV.tex, Overleaf-ready).
+# To update: edit the .tex, compile, copy the PDF to static/cv/, run build.py and push.
+cv_pdf: "static/cv/Arvind_Pagire_CV.pdf"
 
 training:
   - {en: "Qualified JAM (IIT Madras, 2016)", mr: "JAM उत्तीर्ण (IIT मद्रास, २०१६)"}
