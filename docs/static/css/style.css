@@ -668,3 +668,4 @@ a:hover { color: var(--brand-2); text-decoration: underline; }
 .tq-lab rect { fill: #1f2328; opacity: .88; }
 .tq-lab text { fill: #fff; font-family: var(--font); font-weight: 600; }
 .tq-lab.hover rect { fill: #1a4d8f; }
+.li-ico { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; background: currentColor; font: 700 11px/1 var(--font); } .li-ico { color: inherit; } .pl .li-ico { background: #0a66c2; color: #fff; }
