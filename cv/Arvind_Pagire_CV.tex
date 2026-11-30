@@ -12,22 +12,29 @@
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
   \input{glyphtounicode}\pdfgentounicode=1   % clean text extraction for ATS
+  \Sepackage[scale=0.95]{tgheros}\renewcommand{\familydefault}{\sfdefault}
 \else
-  \usepackage{fontspec}
+  \usepackage{fontspec}\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
+    BoldFont=*-bold,Scale=0.95,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \fi
-\usepackage[margin=1.5cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage[margin=1.4cm,top=1.1cm,bottom=1.2cm]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
-\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage{hyperref}
 \usepackage{xurl}
+\urlstyle{same}
 
 \newif\ifreferees
 \refereesfalse            % <- set to \refereestrue for applications
 
-\definecolor{navy}{HTML}{000099}
+\definecolor{navy}{HTML}{0B2E6F}     % headings, name
+\definecolor{accent}{HTML}{1F6FB2}   % rules, links
+\definecolor{ink}{HTML}{222222}      % body text
+\definecolor{soft}{HTML}{5F6B7A}     % dates, organisations
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdfusetitle}
+\color{ink}
 \hypersetup{pdftitle={Arvind Pagire - CV},pdfauthor={Arvind R. Pagire},
   pdfsubject={Curriculum Vitae: Atmospheric Science, AI for Weather and Climate},
   pdfkeywords={atmospheric science, machine learning, deep learning, weather prediction,
@@ -36,24 +43,26 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{3pt}
-\setlist[itemize]{leftmargin=1.2em,topsep=1pt,itemsep=1pt,parsep=0pt}
+\titleformat{\section}{\color{navy}\large\bfseries\scshape}{}{0pt}{}[{\color{accent}\vspace{1pt}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+\setlist[itemize]{leftmargin=1.1em,topsep=1pt,itemsep=1pt,parsep=0pt,
+  label={\color{accent}\small\textbullet}}
 
 \newcommand{\entry}[4]{% title, organisation, place, dates
-  \textbf{#1} \hfill #4\par #2, #3\par}
+  \vspace{2pt}{\color{navy}\textbf{#1}} \hfill {\color{soft}\small #4}\par
+  {\color{soft}\itshape #2, #3}\par}
 \newcommand{\me}{\textbf{Pagire, A.}}
 
 \begin{document}
 
 {\centering
-{\LARGE\bfseries Arvind R. Pagire}\par\vspace{3pt}
-Project Scientist-I, Indian Institute of Tropical Meteorology (IITM), Pune, India\par
-Atmospheric Scientist \textbar{} AI/ML for Weather and Climate \textbar{} Extreme Rainfall\par\vspace{2pt}
-Pune, India \textbar{} \href{mailto:arvind.pagire@tropmet.res.in}{arvind.pagire@tropmet.res.in} \textbar{} +91 9767590166\par
+{\color{navy}\fontsize{24}{28}\selectfont\bfseries Arvind R. Pagire}\par\vspace{4pt}
+{\color{accent}\large\bfseries Atmospheric Scientist \textbar{} AI/ML for Weather and Climate \textbar{} Extreme Rainfall}\par\vspace{2pt}
+Project Scientist-I, Indian Institute of Tropical Meteorology (IITM), Pune, India\par\vspace{2pt}
+{\color{soft}\small Pune, India \textbar{} \href{mailto:arvind.pagire@tropmet.res.in}{arvind.pagire@tropmet.res.in} \textbar{} +91 9767590166\par
 Website: \href{https://arvindrspagire.github.io}{arvindrspagire.github.io} \textbar{}
 ORCID: \href{https://orcid.org/0009-0000-4938-0567}{0009-0000-4938-0567} \textbar{}
-\href{https://scholar.google.com/citations?user=vkmoTSkAAAAJ}{Google Scholar}\par
+\href{https://scholar.google.com/citations?user=vkmoTSkAAAAJ}{Google Scholar}\par}
 }
 
 \section*{Research Summary}
