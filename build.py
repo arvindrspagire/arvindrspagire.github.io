@@ -309,6 +309,8 @@ def build(drafts=False):
     env.filters["mr"] = mr_num
     env.filters["en"] = lambda x: pick(x, "en")
     env.filters["in_mr"] = lambda x: pick(x, "mr")
+    # bold the site owner's name in author lists (text is escaped first, so this stays safe)
+    env.filters["me"] = lambda text: Markup(re.sub(r"Pagire, A\.(?: R\.)?", lambda m: f"<strong>{m.group(0)}</strong>", str(escape(text))))
     photo = ROOT / site.get("photo", "static/images/profile.jpg")
     # ?v=<hash> on CSS/photo so browsers fetch the new file right after each deploy
     h = hashlib.md5((ROOT / "static/css/style.css").read_bytes() + (photo.read_bytes() if photo.exists() else b""))

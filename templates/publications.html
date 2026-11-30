@@ -1,24 +1,53 @@
 {% extends "base.html" %}
-{% from "_macros.html" import profile_links, research_card, doi_link %}
+{% from "_macros.html" import icon, doi_link %}
 {% block title %}Research and publications | {{ site.name_en }}{% endblock %}
 {% block title_mr %}संशोधन व प्रकाशने | {{ site.name_mr }}{% endblock %}
+{% block description %}Research of {{ site.name_en }}: hybrid AI weather models, generative downscaling, deep learning for extreme rainfall, monsoon extremes and teleconnections. Publications with DOIs.{% endblock %}
 {% block content %}
-<h1 class="page-title">{{ t("Research and publications", "संशोधन व प्रकाशने") }}</h1>
-<p class="lead">{{ t("For the full list and the citations, see Google Scholar or ORCID.",
-                     "संदर्भ शैक्षणिक प्रथेनुसार इंग्रजीत दिले आहेत. संपूर्ण व अद्ययावत यादी, उद्धरणे (citations) यांसाठी Google Scholar किंवा ORCID पाहा.") }}</p>
-{{ profile_links(site) }}
+<h1 class="page-title">{{ t("Research", "संशोधन") }}</h1>
+<p class="lead">{{ t("I work on machine learning for weather and climate prediction, with a focus on extreme rainfall and the Indian summer monsoon.",
+                     "हवामान व जलवायू अंदाजासाठी मशीन लर्निंग, विशेषतः अतिवृष्टी आणि भारतीय उन्हाळी मान्सून, हा माझ्या संशोधनाचा विषय आहे.") }}
+  {% if site.contact.scholar %}<a href="{{ site.contact.scholar }}" rel="noopener" target="_blank">Google Scholar</a>{% endif %}
+  {% if site.contact.orcid %} · <a href="{{ site.contact.orcid }}" rel="noopener" target="_blank">ORCID</a>{% endif %}
+  {% if site.cv_pdf %} · <a href="/{{ site.cv_pdf }}" target="_blank">{{ t("CV (PDF)", "CV (PDF)") }}</a>{% endif %}</p>
 
-{% for key, label, items in groups if items %}
-<section class="section">
-  <h2>{{ label | t }}</h2>
-  <ol class="pubs">
-    {% for p in items %}
+{% if site.research_themes %}
+<section class="block">
+  <h2>{{ t("Research themes", "संशोधनाचे विषय") }}</h2>
+  <div class="themes">
+    {% for r in site.research_themes %}
+    <article class="theme">
+      <div class="theme-top">
+        <span class="theme-icon">{{ icon(r.icon) }}</span>
+        <span class="theme-status theme-{{ r.status }}">{{ t("Ongoing", "सुरू") if r.status == "ongoing" else t("Published", "प्रकाशित") }}</span>
+      </div>
+      <h3>{{ r.title | t }}</h3>
+      <p>{{ r.text | t }}</p>
+      {% if r.tags %}<p class="theme-tags">{% for x in r.tags %}<span>{{ x }}</span>{% endfor %}</p>{% endif %}
+      {% if r.link %}<a class="theme-link" href="{{ root }}{{ r.link.href }}">{{ r.link.label | t }} →</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="block">
+  <h2>{{ t("Publications", "प्रकाशने") }}</h2>
+  <p class="pub-key muted">{{ t("My name is in bold.", "माझे नाव ठळक अक्षरांत आहे.") }}</p>
+  {% set ns = namespace(n=0) %}
+  {% for key, label, items in groups if items %}
+  <h3 class="pub-group" id="pubs-{{ key }}">{{ label | t }} <span class="pub-count">{{ items | length | num }}</span></h3>
+  <ol class="pub-entries">
+    {% for p in items %}{% set ns.n = ns.n + 1 %}
     <li>
       <span class="pub-year">{{ p.year | num }}</span>
-      <span>{{ p.text }}{% if p.status %} <span class="pub-status">{{ p.status | t }}</span>{% endif %} {{ doi_link(p) }}{% if p.note and not p.doi %} <span class="pub-note">{{ p.note | t }}</span>{% endif %}</span>
+      <div>
+        <p class="pub-cite">{{ p.text | me }}</p>
+        <p class="pub-meta">{% if p.status %}<span class="pub-status">{{ p.status | t }}</span>{% endif %}{{ doi_link(p) }}{% if p.note and not p.doi %} <span class="pub-note">{{ p.note | t }}</span>{% endif %}</p>
+      </div>
     </li>
     {% endfor %}
   </ol>
+  {% endfor %}
 </section>
-{% endfor %}
 {% endblock %}

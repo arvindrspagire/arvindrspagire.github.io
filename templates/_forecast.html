@@ -97,6 +97,30 @@
     // both languages in the markup, like the rest of the page (CSS shows one)
     var t = function (en, m) { return m === undefined || m === en ? esc(en) : '<span class="l-en">' + esc(en) + '</span><span class="l-mr" lang="mr">' + esc(m) + '</span>'; };
     var n = function (x) { return t(String(x), mr(x)); };
+    // taluka name label on the maps (selected taluka; hovered one on the main map)
+    var NS = 'http://www.w3.org/2000/svg', current = null;
+    function nameOf(rid) { var i = D.regions.indexOf(rid); if (i < 0) return ''; var nm = D.names[i]; return document.documentElement.lang === 'mr' ? (nm.mr || nm.en) : nm.en; }
+    function label(svg, el, rid, hover) {
+      var g = svg.querySelector('.tq-lab');
+      if (!g) { g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tq-lab'); g.appendChild(document.createElementNS(NS, 'rect')); g.appendChild(document.createElementNS(NS, 'text')); svg.appendChild(g); }
+      g.classList.toggle('hover', !!hover);
+      var vb = svg.viewBox.baseVal, b = el.getBBox(), fs = vb.width * (svg === map ? 0.036 : 0.06);
+      var tx = g.querySelector('text'), r = g.querySelector('rect');
+      tx.textContent = nameOf(rid); tx.setAttribute('font-size', fs); tx.setAttribute('text-anchor', 'middle');
+      var x = b.x + b.width / 2, y = b.y - fs * 0.5;
+      if (y - fs < vb.y) y = b.y + b.height + fs * 1.1;
+      tx.setAttribute('x', x); tx.setAttribute('y', y);
+      var tb = tx.getBBox(), pad = fs * 0.3, w = tb.width + 2 * pad;
+      var dx = Math.min(0, vb.x + vb.width - (tb.x + w - pad)) + Math.max(0, vb.x - (tb.x - pad));
+      if (dx) { tx.setAttribute('x', x + dx); tb = tx.getBBox(); }
+      r.setAttribute('x', tb.x - pad); r.setAttribute('y', tb.y - pad / 2); r.setAttribute('width', tb.width + 2 * pad);
+      r.setAttribute('height', tb.height + pad); r.setAttribute('rx', pad);
+    }
+    function labelAll(rid) {
+      if (!rid) return;
+      var svgs = [map].concat([].slice.call(document.querySelectorAll('#tq-daily-' + id + ' svg')));
+      svgs.forEach(function (svg) { if (!svg) return; var el = svg.querySelector('[data-id="' + rid + '"]'); if (el) label(svg, el, rid, false); });
+    }
     function show(rid) {
       var i = D.regions.indexOf(rid); if (i < 0) return;
       sel.value = rid;
@@ -114,10 +138,17 @@
           (ec === null ? '' : '<p class="tq-ec">' + n(ec.toFixed(1)) + ' ' + t('mm', 'मिमी') + '</p>') + '</article>';
       }).join('');
       document.querySelectorAll('#tq-map-' + id + ' path, #tq-daily-' + id + ' use').forEach(function (el) { el.classList.toggle('on', el.dataset.id === rid); });
+      current = rid; labelAll(rid);
       try { localStorage.setItem(key, rid); } catch (e) {}
     }
     sel.addEventListener('change', function () { show(sel.value); });
     if (map) map.addEventListener('click', function (e) { var p = e.target.closest('path'); if (p) show(p.dataset.id); });
+    if (map) {
+      map.addEventListener('mouseover', function (e) { var p = e.target.closest('path'); if (p) label(map, p, p.dataset.id, true); });
+      map.addEventListener('mouseleave', function () { labelAll(current); });
+    }
+    var lb = document.getElementById('lang-btn');
+    if (lb) lb.addEventListener('click', function () { setTimeout(function () { labelAll(current); }, 0); });
     var daily = document.getElementById('tq-daily-' + id);
     if (daily) daily.addEventListener('click', function (e) { var p = e.target.closest('[data-id]'); if (p) { show(p.dataset.id); sel.scrollIntoView({behavior: 'smooth', block: 'center'}); } });
     var saved = null; try { saved = localStorage.getItem(key); } catch (e) {}

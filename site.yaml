@@ -129,6 +129,35 @@ training:
   - {en: "Volunteer: Annual Monsoon Workshop (IITM Pune, March 2024)", mr: "स्वयंसेवक: वार्षिक मान्सून कार्यशाळा (IITM पुणे, मार्च २०२४)"}
   - {en: "Trainer: Decision Support System (DSS)", mr: "प्रशिक्षक: निर्णय सहाय्य प्रणाली (DSS)"}
 
+# Research themes on the Research page. High level only: no unpublished numbers.
+# status: ongoing | published ; links: anchors of publication groups or full URLs
+research_themes:
+  - icon: hybrid
+    status: ongoing
+    title: {en: "Hybrid physics-machine learning weather models", mr: "हायब्रिड भौतिकी-मशीन लर्निंग हवामान मॉडेल"}
+    text: {en: "Fine-tuning the NeuralGCM hybrid general circulation model for Indian monsoon rainfall at IITM, with staged training and verification against satellite rainfall (IMERG).",
+           mr: "IITM मध्ये भारतीय मान्सून पावसासाठी NeuralGCM हायब्रिड मॉडेलचे टप्प्याटप्प्याने fine-tuning आणि उपग्रह पावसाशी (IMERG) पडताळणी."}
+    tags: ["NeuralGCM", "JAX", "HPC"]
+  - icon: spectrum
+    status: ongoing
+    title: {en: "Generative downscaling of rainfall", mr: "पावसाचे जनरेटिव्ह डाउनस्केलिंग"}
+    text: {en: "Diffusion-model downscaling (NVIDIA CorrDiff) of global forecasts to kilometre-scale rainfall over India and Maharashtra, with probabilistic verification.",
+           mr: "डिफ्युजन मॉडेलद्वारे (NVIDIA CorrDiff) जागतिक अंदाजांचे भारत व महाराष्ट्रासाठी सूक्ष्म पातळीवरील पावसात डाउनस्केलिंग व संभाव्यतात्मक पडताळणी."}
+    tags: ["CorrDiff", "PyTorch", "CRPS"]
+  - icon: ai
+    status: published
+    title: {en: "Deep learning for extreme rainfall prediction", mr: "अतिवृष्टी अंदाजासाठी डीप लर्निंग"}
+    text: {en: "CNN and CNN-LSTM models that predict extreme rainfall circulation days from large-scale reanalysis precursors, now running as a daily experimental taluka-level forecast.",
+           mr: "मोठ्या प्रमाणावरील रीॲनालिसिस संकेतांवरून अतिवृष्टीचे अभिसरण दिवस ओळखणारी CNN व CNN-LSTM मॉडेल; आता दैनंदिन प्रायोगिक तालुकानिहाय अंदाज."}
+    tags: ["CNN-LSTM", "ERA5", "Transfer learning"]
+    link: {href: "forecast/", label: {en: "See the live forecast", mr: "थेट अंदाज पाहा"}}
+  - icon: rain
+    status: published
+    title: {en: "Monsoon extremes and teleconnections", mr: "मान्सूनमधील अतिवृष्टी व दूरसंबंध"}
+    text: {en: "How ENSO and MJO phases together change the odds of monsoon extreme rainfall over India, and how well coupled models forecast ENSO.",
+           mr: "ENSO व MJO चे टप्पे मिळून भारतातील मान्सून अतिवृष्टीची शक्यता कशी बदलतात, आणि कपल्ड मॉडेल ENSO चा अंदाज किती अचूक देतात."}
+    tags: ["ENSO", "MJO", "IMD gridded rainfall"]
+
 # Publications: references stay in English (academic practice). type: journal | preprint | article | report | conference
 # doi: write only the DOI number (https://doi.org/ is added automatically)
 publications:
