@@ -1,99 +1,73 @@
 {% extends "base.html" %}
-{% from "_forecast.html" import taluka_selector %}
-{% from "_macros.html" import alert_card, post_card, research_card, profile_links, icon, doi_link %}
+{% from "_macros.html" import profile_links, icon, doi_link %}
 {% block content %}
-<section class="hero">
-  <div class="hero-photo">
+<section class="intro">
+  <div class="intro-photo">
     {% if has_photo %}
-    <img src="{{ root }}{{ site.photo }}?v={{ v }}" alt="{{ site.name_en }}" width="200" height="200">
+    <img src="{{ root }}{{ site.photo }}?v={{ v }}" alt="{{ site.name_en }}" width="180" height="180">
     {% else %}
     <div class="avatar" aria-hidden="true">A</div>
     {% endif %}
   </div>
-  <div class="hero-text">
-    <p class="eyebrow">{{ site.tagline | t }}</p>
+  <div class="intro-text">
     <h1>{{ t(site.name_en, site.name_mr) }}</h1>
-    <p class="name-en">{{ t(site.name_mr, site.name_en) }}</p>
-    <p class="hero-role"><strong>{{ site.position | t }}</strong>, {{ site.organisation | t }}
-      <span class="hero-loc">{{ icon("pin") }}{{ site.location | t }}</span></p>
-    <p class="hero-bio">{{ site.bio[0] | t }}</p>
-    <p class="hero-cta">
-      {% if site.cv_pdf %}<a class="btn btn-light" href="{{ root }}{{ site.cv_pdf }}" target="_blank">{{ t("Download CV", "CV डाउनलोड करा") }}</a>{% endif %}
-      <a class="btn btn-outline-light" href="{{ root }}publications/">{{ t("Research & publications", "संशोधन व शोधनिबंध") }}</a>
-    </p>
-    {{ profile_links(site, "on-dark") }}
+    <p class="intro-role">{{ site.position | t }}, {{ site.organisation | t }}</p>
+    <p class="intro-tagline">{{ site.tagline | t }}</p>
+    {{ profile_links(site) }}
   </div>
 </section>
 
-<section class="stats" aria-label="Highlights">
-  {% for n, label in stats %}
-  <div class="stat"><span class="stat-n">{{ n | num }}</span><span class="stat-l">{{ label | t }}</span></div>
-  {% endfor %}
+<section class="block">
+  {% for para in site.bio %}<p>{{ para | t }}</p>{% endfor %}
+  <p class="intro-actions">
+    {% if site.cv_pdf %}<a class="btn" href="{{ root }}{{ site.cv_pdf }}" target="_blank">{{ t("Download CV (PDF)", "CV डाउनलोड करा (PDF)") }}</a>{% endif %}
+    <a class="btn btn-ghost" href="{{ root }}publications/">{{ t("Research and publications", "संशोधन व शोधनिबंध") }}</a>
+  </p>
 </section>
 
-<section class="section">
-  <div class="section-head">
+{% if site.news %}
+<section class="block">
+  <h2>{{ t("News", "बातम्या") }}</h2>
+  <table class="news">
+    {% for n in site.news %}
+    <tr><th scope="row">{{ n.date | t }}</th><td>{{ n.text | t }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<section class="block">
+  <div class="block-head">
     <h2>{{ t("Selected publications", "निवडक शोधनिबंध") }}</h2>
     <a href="{{ root }}publications/">{{ t("All publications →", "सर्व शोधनिबंध →") }}</a>
   </div>
-  <div class="pub-cards">
+  <ol class="pub-list">
     {% for p in site.publications if p.type == "journal" %}
-    <article class="pub-card">
-      <p class="pub-card-meta"><span class="pub-year">{{ p.year | num }}</span>{% if p.status %} <span class="pub-status">{{ p.status | t }}</span>{% endif %}</p>
-      <p class="pub-card-text">{{ p.text }}</p>
+    <li>
+      <span class="pub-text">{{ p.text }}</span>
+      {% if p.status %}<span class="pub-status">{{ p.status | t }}</span>{% endif %}
       {{ doi_link(p) }}
-    </article>
+    </li>
     {% endfor %}
-  </div>
+  </ol>
 </section>
 
-<section class="section">
+<section class="block">
   <h2>{{ t("Research interests", "संशोधनाचे विषय") }}</h2>
-  <ul class="chips">
+  <ul class="interest-list">
     {% for i in site.interests %}<li>{{ i | t }}</li>{% endfor %}
   </ul>
 </section>
 
-<section class="section">
-  <div class="section-head">
-    <h2>{{ t("Latest weather alert", "ताजा हवामान इशारा") }}</h2>
-    <a href="{{ root }}alerts/">{{ t("All alerts →", "सर्व इशारे →") }}</a>
+<section class="block">
+  <div class="feature">
+    <div>
+      <p class="feature-kicker">{{ t("Research in practice", "प्रत्यक्ष उपयोग") }}</p>
+      <h2>{{ t("Experimental AI rainfall forecast for Maharashtra", "महाराष्ट्रासाठी प्रायोगिक AI पाऊस अंदाज") }}</h2>
+      <p>{{ t("An automated daily pipeline runs my deep learning model on ECMWF IFS inputs and publishes taluka-level rain forecasts for the next days. It was calibrated and tested on 2024 and 2025 hindcasts.",
+              "माझे डीप लर्निंग मॉडेल ECMWF IFS माहितीवर दररोज स्वयंचलितपणे चालते आणि पुढील दिवसांसाठी तालुकानिहाय पावसाचा अंदाज प्रसिद्ध करते. २०२४ व २०२५ च्या हिंडकास्टवर त्याचे कॅलिब्रेशन व चाचणी केली आहे.") }}</p>
+      <a class="btn btn-ghost" href="{{ root }}forecast/">{{ t("Open the forecast →", "अंदाज पाहा →") }}</a>
+    </div>
   </div>
-  <p class="imd-note">{{ t("Disclaimer: For weather alerts and warnings, I follow the India Meteorological Department (IMD). The alert colour and the warnings on this page come from the official IMD district warnings. The other text is my own analysis and gives information only. For official forecasts and warnings, follow",
-                           "अस्वीकरण: हवामान इशाऱ्यांसाठी मी भारतीय हवामान विभागाचे (IMD) अनुसरण करतो. येथे दाखवलेला इशाऱ्याचा रंग व इशारे हे IMD च्या अधिकृत जिल्हानिहाय इशाऱ्यांवरून घेतले आहेत; उर्वरित माहिती हे केवळ माहितीसाठी केलेले माझे वैयक्तिक विश्लेषण आहे. अधिकृत अंदाज व इशाऱ्यांसाठी कृपया") }}
-    <a href="https://mausam.imd.gov.in" rel="noopener" target="_blank">{{ t("IMD (mausam.imd.gov.in)", "भारतीय हवामान विभागाचे (mausam.imd.gov.in)") }}</a>{{ t(".", " अनुसरण करा.") }}</p>
-  {% if latest_alert %}
-    {{ alert_card(latest_alert, root) }}
-    <p class="stale-note muted" data-date="{{ latest_alert.date.isoformat() }}" hidden>
-      {{ t("Note: This alert is from " ~ latest_alert.date_str.en ~ ". Today's alert is not published yet.",
-           "टीप: हा इशारा " ~ latest_alert.date_str.mr ~ " रोजीचा आहे; आजचा इशारा अद्याप प्रसिद्ध झालेला नाही.") }}</p>
-  {% else %}
-    <p class="empty">{{ t("There is no alert at this time.", "सध्या कोणताही इशारा प्रसिद्ध केलेला नाही.") }}</p>
-  {% endif %}
-  {% if site.contact.twitter %}
-  <p class="follow"><a href="{{ site.contact.twitter }}" rel="noopener" target="_blank">𝕏 {{ t("Daily Maharashtra weather updates:", "दैनंदिन महाराष्ट्र हवामान अपडेट:") }} @{{ site.contact.twitter.rstrip('/').split('/')[-1] }}</a></p>
-  {% endif %}
 </section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>{{ t("Latest posts", "ताजे लेख") }}</h2>
-    <a href="{{ root }}blog/">{{ t("All posts →", "सर्व लेख →") }}</a>
-  </div>
-  {% if posts %}
-  <div class="grid">
-    {% for p in posts %}{{ post_card(p, root) }}{% endfor %}
-  </div>
-  {% else %}
-    <p class="empty">{{ t("New posts will come soon.", "लवकरच नवीन लेख येत आहेत.") }}</p>
-  {% endif %}
-</section>
-
-<script>
-  // show a note when the latest alert is not from today (site is static)
-  document.querySelectorAll('.stale-note').forEach(function (el) {
-    var d = new Date(); var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    if (el.dataset.date < today) el.hidden = false;
-  });
-</script>
 {% endblock %}

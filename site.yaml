@@ -29,10 +29,25 @@ location:
   mr: "पुणे, महाराष्ट्र"
 
 bio:
-  - en: "I am a Project Scientist-I in the HPC-AIML team at the Indian Institute of Tropical Meteorology (IITM), Pune. At present, I work on downscaling and on hybrid AI modelling. A hybrid model joins a physics-based weather model with machine learning (artificial intelligence, AI). I have more than five years of experience in weather science. My main research areas are short-range weather prediction and extreme rainfall events."
+  - en: "I am a Project Scientist-I in the HPC-AIML team at the Indian Institute of Tropical Meteorology (IITM), Pune. I work on hybrid physics-machine learning weather models (fine-tuning NeuralGCM for Indian monsoon rainfall) and on generative diffusion downscaling (CorrDiff). My research covers extreme rainfall, Indian summer monsoon variability and AI-based short-range prediction, with more than five years of research and operational forecasting experience at IMD, IIRS (ISRO) and IITM."
     mr: "मी भारतीय उष्णदेशीय हवामानशास्त्र संस्था (IITM), पुणे येथील HPC-AIML टीममध्ये प्रकल्प शास्त्रज्ञ-I म्हणून सध्या डाउनस्केलिंग आणि हायब्रिड AI मॉडेलिंगवर (भौतिकशास्त्रावर आधारित हवामान मॉडेल आणि कृत्रिम बुद्धिमत्ता/मशीन लर्निंग यांची सांगड) काम करत आहे. हवामान विज्ञानातील पाच वर्षांहून अधिक अनुभवासह अल्पकालीन हवामान अंदाज आणि अतिवृष्टीच्या घटना हे माझे प्रमुख अभ्यासविषय आहेत."
-  - en: "I am doing a PhD in Atmospheric Science and Technology at Savitribai Phule Pune University. My thesis title is \"Extreme rainfall variability over India and its association with large-scale circulation\". On this site, I publish weather articles and daily weather alerts. I write the daily alerts in Marathi."
-    mr: "सावित्रीबाई फुले पुणे विद्यापीठातून वातावरणशास्त्र व तंत्रज्ञान या विषयात माझे पीएच.डी. संशोधन सुरू आहे (प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\"). या संकेतस्थळावर मी हवामानविषयक लेख आणि दैनंदिन हवामान इशारे मराठीत प्रसिद्ध करतो."
+  - en: "I have submitted my PhD synopsis in Atmospheric Science and Technology at Savitribai Phule Pune University. My thesis is titled \"Extreme rainfall variability over India and its association with large-scale circulation\"."
+    mr: "सावित्रीबाई फुले पुणे विद्यापीठातून वातावरणशास्त्र व तंत्रज्ञान या विषयातील माझा पीएच.डी. सारांश (synopsis) सादर झाला आहे (प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\")."
+
+# News on the home page, newest first. Keep it short (5 or 6 items).
+news:
+  - date: {en: "2026", mr: "२०२६"}
+    text: {en: "Paper on deep learning prediction of extreme rainfall circulation days accepted in Bulletin of Atmospheric Science and Technology (Springer Nature).",
+           mr: "अतिवृष्टीच्या अभिसरण दिवसांच्या डीप लर्निंग अंदाजावरील शोधनिबंध Bulletin of Atmospheric Science and Technology (Springer Nature) मध्ये स्वीकृत."}
+  - date: {en: "May 2026", mr: "मे २०२६"}
+    text: {en: "Joined the HPC-AIML team at IITM Pune as Project Scientist-I, working on hybrid AI modelling (NeuralGCM) and diffusion downscaling.",
+           mr: "IITM पुणे येथील HPC-AIML टीममध्ये प्रकल्प शास्त्रज्ञ-I म्हणून रुजू; हायब्रिड AI मॉडेलिंग (NeuralGCM) व डिफ्युजन डाउनस्केलिंगवर काम."}
+  - date: {en: "2025", mr: "२०२५"}
+    text: {en: "ENSO-MJO interaction and monsoon extreme rainfall paper published in the International Journal of Climatology.",
+           mr: "ENSO-MJO परस्परसंबंध व मान्सूनमधील अतिवृष्टीवरील शोधनिबंध International Journal of Climatology मध्ये प्रकाशित."}
+  - date: {en: "Dec 2024", mr: "डिसेंबर २०२४"}
+    text: {en: "Presented precipitation extremes and ENSO-MJO phases at the AGU Fall Meeting 2024.",
+           mr: "AGU Fall Meeting 2024 मध्ये अतिवृष्टी व ENSO-MJO टप्प्यांवर सादरीकरण."}
 
 interests:
   - {en: "Applications of AI in weather sciences", mr: "हवामान विज्ञानात AI चे उपयोग"}
@@ -77,7 +92,7 @@ experience:
              mr: "भारतीय उन्हाळी मान्सूनमधील मोठ्या वातावरणीय अभिसरणाची उप-ऋतुकालीन परिवर्तनशीलता."}
 
 education:
-  - degree: {en: "PhD (in progress, since May 2023)", mr: "पीएच.डी. (सुरू, मे २०२३ पासून)"}
+  - degree: {en: "Ph.D. (synopsis submitted; registered May 2023)", mr: "पीएच.डी. (सारांश (synopsis) सादर; नोंदणी मे २०२३)"}
     field: {en: "Atmospheric Science and Technology", mr: "वातावरणशास्त्र व तंत्रज्ञान"}
     thesis: {en: "Thesis: Extreme rainfall variability over India and its association with large-scale circulation", mr: "प्रबंध: भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध"}
     place: {en: "Savitribai Phule Pune University", mr: "सावित्रीबाई फुले पुणे विद्यापीठ"}

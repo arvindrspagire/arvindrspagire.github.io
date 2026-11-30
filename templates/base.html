@@ -16,14 +16,13 @@
   <meta name="description" content="{% block description %}{{ site.name_en }} | {{ site.tagline | en }}{% endblock %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ root }}static/css/style.css?v={{ v }}">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{{ root }}">
-        <span class="brand-mark" aria-hidden="true">☁</span>
         <span>{{ t(site.name_en, site.name_mr) }}</span>
       </a>
       <button type="button" id="lang-btn" class="lang-btn" aria-label="Switch language / भाषा बदला">
@@ -33,9 +32,8 @@
       <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
       <nav class="nav">
         {% set links = [("home", "", t("Home", "मुख्यपृष्ठ")), ("about", "about/", t("About", "माझ्याविषयी")),
-                        ("publications", "publications/", t("Research", "संशोधन")), ("cv", "static/cv/Arvind_Pagire_CV.pdf", t("CV", "CV")), ("blog", "blog/", t("Blog", "ब्लॉग")),
-                        ("alerts", "alerts/", t("Weather information", "हवामान माहिती")), ("forecast", "forecast/", t("Experimental AI forecast", "प्रायोगिक AI अंदाज")),
-                        ("contact", "contact/", t("Contact", "संपर्क"))] %}
+                        ("publications", "publications/", t("Research", "संशोधन")), ("forecast", "forecast/", t("AI forecast", "AI अंदाज")),
+                        ("cv", "static/cv/Arvind_Pagire_CV.pdf", t("CV", "CV")), ("contact", "contact/", t("Contact", "संपर्क"))] %}
         {% for key, href, label in links %}
         <a href="{{ root }}{{ href }}"{% if active == key %} class="active" aria-current="page"{% endif %}>{{ label }}</a>
         {% endfor %}
@@ -48,30 +46,13 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-cols">
-      <div>
-        <h3>{{ t("Reach me", "माझ्याशी संपर्क") }}</h3>
-        <p>✉ <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
-        {% if site.contact.whatsapp and site.contact.phone %}<p>💬 <a href="https://wa.me/{{ site.contact.phone | replace('-', '') | replace('+', '') }}" rel="noopener">{{ t("WhatsApp message", "WhatsApp संदेश") }}</a></p>{% endif %}
-        <p>📝 <a href="{{ root }}contact/">{{ t("Fill in the message form", "संदेश फॉर्म भरा") }}</a></p>
-      </div>
-      <div>
-        <h3>Subscribe</h3>
-        <p class="muted">{{ t("Get new weather alerts, the experimental AI forecast and new posts by e-mail.", "नवीन हवामान इशारे, प्रायोगिक AI अंदाज व लेख ई-मेलवर.") }}</p>
-        {{ subscribe_form(site, "footer") }}
-      </div>
-      <div>
-        <h3>{{ t("Links", "दुवे") }}</h3>
-        <p><a href="{{ root }}alerts/">{{ t("Weather information", "हवामान माहिती") }}</a> · <a href="{{ root }}forecast/">{{ t("Experimental AI forecast", "प्रायोगिक AI अंदाज") }}</a> · <a href="{{ root }}blog/">{{ t("Blog", "ब्लॉग") }}</a> · <a href="{{ root }}publications/">{{ t("Research", "संशोधन") }}</a></p>
-      </div>
-    </div>
     <div class="wrap footer-inner">
       <div>
-        <p>© {{ year | num }} {{ t(site.name_en, site.name_mr) }} · {{ site.position | t }}, {{ site.organisation | t }}</p>
-        <p class="muted">{{ t("For official weather warnings:", "अधिकृत हवामान इशाऱ्यांसाठी:") }} <a href="https://mausam.imd.gov.in" rel="noopener">{{ t("India Meteorological Department", "भारतीय हवामान विभाग") }}</a> · {{ t("Updated:", "अद्ययावत:") }} {{ built | t }}</p>
-        {% if site.goatcounter %}<p class="muted" id="visits" hidden>👁 {{ t("Visits:", "भेटी:") }} <span id="visit-count"></span></p>{% endif %}
+        <p>© {{ year | num }} {{ t(site.name_en, site.name_mr) }} · <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+        <p class="muted">{{ t("Weather outreach (Marathi):", "हवामान माहिती (मराठी):") }} <a href="{{ root }}alerts/">{{ t("Daily weather analysis", "दैनंदिन हवामान विश्लेषण") }}</a> · <a href="{{ root }}blog/">{{ t("Blog", "ब्लॉग") }}</a> · {{ t("Official warnings:", "अधिकृत इशारे:") }} <a href="https://mausam.imd.gov.in" rel="noopener">IMD</a> · {{ t("Updated:", "अद्ययावत:") }} {{ built | t }}</p>
+        {% if site.goatcounter %}<p class="muted" id="visits" hidden>{{ t("Visits:", "भेटी:") }} <span id="visit-count"></span></p>{% endif %}
       </div>
-      {{ profile_links(site, "on-dark compact") }}
+      {{ profile_links(site, "compact") }}
     </div>
   </footer>
   <script>
