@@ -1,12 +1,21 @@
 {# shared by forecast.html and index.html #}
 {% from "_macros.html" import icon %}
 {% macro skill_line(c) -%}
-{{ t("Skill in the independent test period", "स्वतंत्र चाचणी कालावधीतील कौशल्य") }}{% if c.test_span %} ({{ c.test_span | num }}){% endif %}, Heidke Skill Score
-{{ t("(median; 0 = chance, 1 = perfect):", "(मध्यक; ० = योगायोग, १ = अचूक):") }}
-{% for d in c.days %}{{ d.short | t }}: {{ c.hss[loop.index0] | num }}{% if not loop.last %} · {% endif %}{% endfor %}
-{% if c.hss_jjas %}<br>{{ t("Monsoon only (June to September):", "फक्त पावसाळा (जून ते सप्टेंबर):") }}
-{% for d in c.days %}{{ d.short | t }}: {{ c.hss_jjas[loop.index0] | num }}{% if not loop.last %} · {% endif %}{% endfor %}.
-{{ t("The skill is lower in the monsoon, because the daily category is more difficult to forecast.", "पावसाळ्यात दिवसागणिक श्रेणी सांगणे अधिक कठीण असल्याने कौशल्य कमी आहे.") }}{% endif %}
+<div class="skill">
+  <p class="skill-title">{{ t("Skill in the independent test period", "स्वतंत्र चाचणी कालावधीतील कौशल्य") }}{% if c.test_span %} ({{ c.test_span | num }}){% endif %}
+    · <span class="muted">{{ t("Heidke Skill Score, median; 0 = chance, 1 = perfect", "Heidke Skill Score, मध्यक; ० = योगायोग, १ = अचूक") }}</span></p>
+  <table class="skill-table">
+    <tr><th></th>{% for d in c.days %}<th>{{ d.short | t }}</th>{% endfor %}</tr>
+    <tr><th>{{ t("All seasons", "सर्व ऋतू") }}</th>{% for d in c.days %}<td>{{ c.hss[loop.index0] | num }}</td>{% endfor %}</tr>
+    {% if c.hss_jjas %}<tr><th>{{ t("Monsoon (JJAS)", "पावसाळा (जून ते सप्टें.)") }}</th>{% for d in c.days %}<td>{{ c.hss_jjas[loop.index0] | num }}</td>{% endfor %}</tr>{% endif %}
+  </table>
+</div>
+{%- endmacro %}
+
+{% macro cat_scale(c) -%}
+<div class="cat-scale" role="list">
+  {% for k in c.classes %}<div class="cat-scale-item" role="listitem"><span class="cat-scale-bar cat-{{ loop.index0 }}"></span><strong>{{ k.label | t }}</strong><small>{{ k.range | t }}</small></div>{% endfor %}
+</div>
 {%- endmacro %}
 
 {% macro taluka_selector(c, daily_maps=False) %}
@@ -30,7 +39,6 @@
     </select>
   </label>
   <div class="tq-body">
-    <div class="tq-days" id="tq-out-{{ c.id }}"></div>
     {% if c.maps %}
     <svg class="tq-map" id="tq-map-{{ c.id }}" viewBox="-2 -2 {{ c.maps.w + 4 }} {{ c.maps.h + 4 }}" role="img" aria-label="Taluka map / तालुका नकाशा">
       {% for r in c.regions %}{% if r.id in c.maps.paths %}
@@ -38,10 +46,9 @@
       {% endif %}{% endfor %}
     </svg>
     {% endif %}
+    <div class="tq-days" id="tq-out-{{ c.id }}"></div>
   </div>
-  <p class="cat-legend">
-    {% for k in c.classes %}<span class="cat-chip cat-{{ loop.index0 }}">{{ k.label | t }} <small>{{ k.range | t }}</small></span>{% endfor %}
-  </p>
+  {{ cat_scale(c) }}
   {% if daily_maps and c.maps %}
   <h3 class="tq-maps-title">{{ t("Taluka maps, day by day", "दिवसनिहाय तालुका नकाशे") }}</h3>
   {# outlines defined once, each day's map reuses them (keeps the page small) #}
@@ -61,14 +68,16 @@
     {% endfor %}
   </div>
   {% endif %}
-  <p class="muted">{{ t("Map colours" ~ (" (above)" if daily_maps else "") ~ ": " ~ ("today's" if today else "tomorrow's") ~ " forecast (" ~ c.days[0].date_str.en ~ ").",
-                        "नकाशाचे रंग" ~ (" (वरील)" if daily_maps else "") ~ ": " ~ ("आजचा" if today else "उद्याचा") ~ " (" ~ c.days[0].date_str.mr ~ ") अंदाज.") }} {{ skill_line(c) }}</p>
+  {{ skill_line(c) }}
+  <details class="fc-method">
+  <summary>{{ t("About this model and the ECMWF safety check", "या मॉडेलविषयी व ECMWF सुरक्षा तपासणी") }}</summary>
   {% if c.ecmwf_check_mode == "off_season" %}<p class="muted">{{ t("The forecast comes from my deep learning models. A CNN-LSTM reads the large-scale monsoon circulation. A second model for each taluka adds the regional conditions: moisture, moisture transport and its convergence, instability and winds. It uses these conditions around the taluka and over the Arabian Sea, the Bay of Bengal and the monsoon trough. This taluka model is trained on IMD gridded rainfall (2018 to 2023). The ECMWF 00 UTC analysis gives the current state of the atmosphere, but the rain forecast comes only from my models. I recalibrated the category limits on the 2024 and 2025 data. During the monsoon (June to September), the site shows the model forecast with no change. Outside the monsoon, the model has less skill, so I added a safety check: where ECMWF forecasts less than 1 mm of rain, the site does not show the model rain. ECMWF never increases the model category." ~ (" The current forecast days are outside the monsoon, so the check is on." if c.ecmwf_checked else ""),
                                                     "अंदाज माझ्या डीप-लर्निंग मॉडेल्सचा आहे: मोठ्या प्रमाणावरील मान्सून अभिसरण ओळखणारे CNN-LSTM, आणि IMD ग्रिड पावसावर (२०१८ ते २०२३) प्रशिक्षित प्रत्येक तालुक्याचे स्वतंत्र मॉडेल, जे तालुक्याभोवती तसेच अरबी समुद्र, बंगालचा उपसागर व मान्सून ट्रफवरील आर्द्रता, बाष्पवहन व त्याचे अभिसरण, अस्थिरता आणि वारे लक्षात घेते. आजची वातावरणीय स्थिती ECMWF च्या ००:०० UTC विश्लेषणातून घेतली जाते; पावसाचा अंदाज मात्र मॉडेल्सचाच आहे. २०२४ व २०२५ वर श्रेणी-मर्यादा पुन्हा निश्चित केल्या आहेत. मान्सूनमध्ये (जून ते सप्टेंबर) मॉडेलचा अंदाज जसाच्या तसा दाखवला जातो. मान्सूनबाहेर मॉडेलचे कौशल्य कमी असल्याने सुरक्षा तपासणी जोडली आहे: ECMWF नुसार पाऊस १ मिमीपेक्षा कमी असल्यास मॉडेलचा पाऊस दाखवला जात नाही. ECMWF मॉडेलची श्रेणी कधीही वाढवत नाही." ~ (" सध्याचे अंदाज-दिवस मान्सूनबाहेरचे असल्याने ही तपासणी चालू आहे." if c.ecmwf_checked else "")) }}</p>
   {% elif c.ecmwf_checked %}<p class="muted">{{ t("The forecast comes from the deep learning CNN-LSTM model. The model is trained on ERA5 and IMD rainfall, and it uses ECMWF atmospheric fields as input. Safety check: where ECMWF is dry (less than 1 mm), the site does not show the model rain. ECMWF never increases the model category.",
                                                 "अंदाज डीप-लर्निंग CNN-LSTM मॉडेलचा आहे (ERA5 व IMD पावसावर प्रशिक्षित; ECMWF चे वातावरणीय क्षेत्र इनपुट). सुरक्षा तपासणी: ECMWF नुसार कोरडे (१ मिमीपेक्षा कमी) असल्यास मॉडेलचा पाऊस दाखवला जात नाही; ECMWF मॉडेलची श्रेणी कधीही वाढवत नाही.") }}</p>
   {% elif c.ecmwf_shown %}<p class="muted">{{ t("Each category on this page is the forecast of the deep learning CNN-LSTM model. The model is fine-tuned for each taluka on IMD gridded rainfall, and it uses ECMWF atmospheric fields as input. The \"ECMWF rain\" line is the ECMWF rain forecast for the same area. It is there only for comparison and does not change the model forecast.",
                                                     "दाखवलेली प्रत्येक श्रेणी हा डीप-लर्निंग CNN-LSTM मॉडेलचाच अंदाज आहे: IMD ग्रिड पावसावर प्रत्येक तालुक्यासाठी स्वतंत्रपणे fine-tune केलेला (ECMWF चे वातावरणीय क्षेत्र इनपुट). \"ECMWF पाऊस\" ही ओळ त्याच भागासाठी ECMWF चा स्वतःचा पाऊस अंदाज आहे, केवळ तुलनेसाठी; तो मॉडेलचा अंदाज बदलत नाही.") }}</p>{% endif %}
+  </details>
   <noscript><p class="empty">{{ t("To select a taluka, turn on JavaScript in your browser.", "तालुका निवडण्यासाठी browser मध्ये JavaScript चालू करा.") }}</p></noscript>
   <script type="application/json" id="tq-data-{{ c.id }}">{{ {"classes": c.classes | map(attribute="label") | list,
     "days": c.days | map(attribute="date_str") | list,
@@ -79,6 +88,7 @@
     "ec": c.regions | map(attribute="ecmwf_mm", default=None) | list} | tojson }}</script>
   <script>
   (function () {
+    var TODAY = {{ (c.days[0].lead == 1) | tojson }};
     var id = {{ c.id | tojson }}, D = JSON.parse(document.getElementById('tq-data-' + id).textContent);
     var sel = document.getElementById('tq-select-' + id), out = document.getElementById('tq-out-' + id);
     var map = document.getElementById('tq-map-' + id), key = 'tq-' + id;
@@ -90,16 +100,18 @@
     function show(rid) {
       var i = D.regions.indexOf(rid); if (i < 0) return;
       sel.value = rid;
-      out.innerHTML = '<h3>' + t(D.names[i].en, D.names[i].mr) + '</h3>' + D.days.map(function (d, j) {
+      out.innerHTML = '<h3>' + t(D.names[i].en, D.names[i].mr) + '</h3>' +
+        '<div class="tq-head"><span>' + t('Day', 'दिवस') + '</span><span>' + t('Forecast', 'अंदाज') + '</span><span>' +
+        t('AI probability of each category', 'प्रत्येक श्रेणीची AI शक्यता') + '</span>' + (D.ec[i] ? '<span>ECMWF</span>' : '') + '</div>' +
+        D.days.map(function (d, j) {
         var c = D.cat[i][j], p = D.prob[i][j], ec = D.ec[i] ? D.ec[i][j] : null;
-        return '<article class="tq-day cat-edge-' + c + '"><p class="fc-date">' + t(d.en, d.mr) + '</p>' +
-          '<p class="tq-cat">' + t('Forecast:', 'अंदाज:') + ' <span class="cat-chip cat-' + c + '">' + t(D.classes[c].en, D.classes[c].mr) + '</span></p>' +
-          (ec === null ? '' : '<p class="tq-note">' + t('ECMWF rain (for comparison): ' + ec.toFixed(1) + ' mm', 'ECMWF पाऊस (तुलनेसाठी): ' + mr(ec.toFixed(1)) + ' मिमी') + '</p>') +
-          '<p class="tq-note">' + t("AI model probability for each category:", 'AI मॉडेलची प्रत्येक श्रेणीची शक्यता:') + '</p>' +
-          D.classes.map(function (k, m) {
+        return '<article class="tq-row' + (D.ec[i] ? ' has-ec' : '') + '"><p class="fc-date">' + (j === 0 && TODAY ? t('Today', 'आज') + ', ' : '') + t(d.en, d.mr) + '</p>' +
+          '<p><span class="cat-chip cat-' + c + '">' + t(D.classes[c].en, D.classes[c].mr) + '</span> <em class="tq-pct">' + n(Math.round(p[c] * 100)) + '%</em></p>' +
+          '<div class="tq-stack" aria-hidden="true">' + D.classes.map(function (k, m) {
             var v = Math.round(p[m] * 100);
-            return '<div class="tq-bar"><span>' + t(k.en, k.mr) + '</span><i><b class="cat-' + m + '" style="width:' + v + '%"></b></i><em>' + n(v) + '%</em></div>';
-          }).join('') + '</article>';
+            return v > 0 ? '<b class="cat-' + m + '" style="width:' + v + '%" title="' + esc(k.en) + ': ' + v + '%">' + (v >= 12 ? v + '%' : '') + '</b>' : '';
+          }).join('') + '</div>' +
+          (ec === null ? '' : '<p class="tq-ec">' + n(ec.toFixed(1)) + ' ' + t('mm', 'मिमी') + '</p>') + '</article>';
       }).join('');
       document.querySelectorAll('#tq-map-' + id + ' path, #tq-daily-' + id + ' use').forEach(function (el) { el.classList.toggle('on', el.dataset.id === rid); });
       try { localStorage.setItem(key, rid); } catch (e) {}

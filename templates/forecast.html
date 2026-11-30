@@ -1,14 +1,22 @@
 {% extends "base.html" %}
-{% from "_forecast.html" import taluka_selector, skill_line %}
+{% from "_forecast.html" import taluka_selector, skill_line, cat_scale %}
 {% block title %}Experimental AI rain forecast | {{ site.name_en }}{% endblock %}
 {% block title_mr %}प्रायोगिक AI पाऊस अंदाज | {{ site.name_mr }}{% endblock %}
-{% block description %}Rain category forecast for each taluka of Maharashtra for the next 7 days, from a deep learning model (CNN-LSTM). Updated every day.{% endblock %}
+{% block description %}Rain category forecast for each taluka of Maharashtra for today and the coming days, from a deep learning model (CNN-LSTM). Updated every day.{% endblock %}
 {% block content %}
+<div class="fc-page">
+<p class="fc-kicker">{{ t("Research in practice", "प्रत्यक्ष उपयोग") }}</p>
 <h1 class="page-title">{{ t("Experimental AI rain forecast", "प्रायोगिक AI पाऊस अंदाज") }}</h1>
-<p class="lead">{{ t("Every day, the deep learning model from my research (CNN-LSTM) uses the latest ECMWF atmospheric data. It forecasts the rain category for each of the next 7 days, for each taluka, district and IMD grid cell of Maharashtra. This is a research experiment. It is not an official warning.",
-                     "माझ्या संशोधनातील डीप-लर्निंग मॉडेल (CNN-LSTM) रोज ECMWF च्या ताज्या वातावरणीय माहितीवरून पुढील ७ दिवसांचा दिवसनिहाय पाऊस अंदाज देते: महाराष्ट्रासाठी तालुका, जिल्हा व IMD ग्रिडनिहाय पाऊस श्रेणी. हा संशोधनात्मक प्रयोग आहे; अधिकृत इशारा नाही.") }}</p>
+<p class="lead">{{ t("Every day, the deep learning model from my research (CNN-LSTM) uses the latest ECMWF atmospheric data. It forecasts the rain category for today and the coming days, for each taluka, district and IMD grid cell of Maharashtra. This is a research experiment. It is not an official warning.",
+                     "माझ्या संशोधनातील डीप-लर्निंग मॉडेल (CNN-LSTM) रोज ECMWF च्या ताज्या वातावरणीय माहितीवरून आजचा व पुढील दिवसांचा दिवसनिहाय पाऊस अंदाज देते: महाराष्ट्रासाठी तालुका, जिल्हा व IMD ग्रिडनिहाय पाऊस श्रेणी. हा संशोधनात्मक प्रयोग आहे; अधिकृत इशारा नाही.") }}</p>
 
 {% if fc %}
+<ul class="fc-facts">
+  <li><span>{{ t("Model", "मॉडेल") }}</span><strong>CNN-LSTM + {{ t("taluka heads", "तालुका मॉडेल") }}</strong></li>
+  <li><span>{{ t("Input", "इनपुट") }}</span><strong>ECMWF IFS</strong></li>
+  {% for c in fc.categorical if c.display == "selector" %}<li><span>{{ t("Coverage", "व्याप्ती") }}</span><strong>{{ c.regions | length | num }} {{ t("talukas", "तालुके") }} · {{ c.days | length | num }} {{ t("days", "दिवस") }}</strong></li>{% endfor %}
+  <li><span>{{ t("Updated", "अद्ययावत") }}</span><strong>{{ fc.issued_utc | replace("T", " ") | replace("Z", "") }} UTC</strong></li>
+</ul>
 
 {% for c in fc.categorical if c.display == "selector" %}
 {{ taluka_selector(c, daily_maps=True) }}
@@ -41,9 +49,7 @@
   <h2>{{ c.title | t }}</h2>
   <p class="muted">{{ t("AI category forecast. It gives the category of the average rainfall in each area for that day (08:30 to 08:30 IST). The model is trained on ERA5 atmospheric data and IMD 0.25° gridded rainfall (1979 to " ~ c.train_end[:4] ~ ").",
                         "AI-आधारित श्रेणीनिहाय अंदाज: प्रत्येक भागात त्या दिवशी (सकाळी ८:३० ते ८:३०) पडणाऱ्या सरासरी पावसाची श्रेणी. ERA5 वातावरणीय माहिती व IMD ०.२५° ग्रिड पावसावर प्रशिक्षित (१९७९ ते " ~ (c.train_end[:4] | mr) ~ ").") }}</p>
-  <p class="cat-legend">
-    {% for k in c.classes %}<span class="cat-chip cat-{{ loop.index0 }}">{{ k.label | t }} <small>{{ k.range | t }}</small></span>{% endfor %}
-  </p>
+  {{ cat_scale(c) }}
   {% if c.maps %}
   <div class="cat-maps">
     {% for d in c.days %}{% set i = loop.index0 %}
@@ -59,6 +65,8 @@
   </div>
   {% endif %}
   {% if c.regions | length <= 60 %}
+  <details class="fc-table-toggle">
+  <summary>{{ t("Show the table for every district", "प्रत्येक जिल्ह्याचा तक्ता दाखवा") }}</summary>
   <div class="cat-table-wrap">
     <table class="cat-table">
       <thead><tr><th>{{ t("District", "जिल्हा") }}</th>{% for d in c.days %}<th>{{ d.short | t }}</th>{% endfor %}</tr></thead>
@@ -72,8 +80,9 @@
       {% endfor %}
     </table>
   </div>
+  </details>
   {% endif %}
-  <p class="muted">{{ skill_line(c) }}</p>
+  {{ skill_line(c) }}
 </section>
 {% endfor %}
 
@@ -119,4 +128,5 @@
 
 <p class="disclaimer">{{ t("This is an automatic forecast from a research model. It is not an official weather warning. Before you make decisions, see the warnings of the", "हा संशोधनात्मक, स्वयंचलित मॉडेल अंदाज आहे; तो अधिकृत हवामान इशारा नाही. निर्णयांसाठी") }}
   <a href="https://mausam.imd.gov.in" rel="noopener">{{ t("India Meteorological Department", "भारतीय हवामान विभागाचे") }}</a>{{ t(".", " इशारे पाहा.") }}</p>
+</div>
 {% endblock %}
