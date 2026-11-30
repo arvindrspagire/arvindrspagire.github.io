@@ -14,8 +14,8 @@ site_url: "https://arvindrspagire.github.io"            # for share links / form
 name_mr: "अरविंद पागिरे"
 name_en: "Arvind Pagire"
 tagline:
-  en: "Meteorologist · Downscaling · Hybrid AI modelling"
-  mr: "हवामानशास्त्रज्ञ · डाउनस्केलिंग · हायब्रिड AI मॉडेलिंग"
+  en: "Atmospheric Scientist · AI/ML for Weather and Climate · Extreme Rainfall"
+  mr: "वातावरणशास्त्रज्ञ · हवामान व जलवायूसाठी AI/ML · अतिवृष्टी"
 photo: "static/images/profile.jpg"   # round photo (square crop); full original: static/images/profile.jpeg
 
 position:

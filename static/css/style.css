@@ -56,7 +56,7 @@ html:not([lang="mr"]) .l-mr, html[lang="mr"] .l-en { display: none !important; }
 .lang-btn:hover { background: #fff; color: var(--brand); }
 .lang-note { font-size: .92rem; background: #eef6fa; border-left: 3px solid var(--brand); padding: 6px 12px; border-radius: 6px; }
 
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .nav-burger { display: block; width: 40px; height: 40px; cursor: pointer; position: relative; }
   .nav-burger span, .nav-burger span::before, .nav-burger span::after {
     content: ""; position: absolute; left: 8px; right: 8px; height: 2px; background: #fff; border-radius: 2px;
@@ -460,3 +460,24 @@ b.ua-cyc, b.ua-anti { font-size: 1rem; stroke: none; }
 .ua-dl dd { margin: 0; font-weight: 600; }
 .ua-method li { margin-bottom: .5em; }
 @media (max-width: 760px) { .ua-stations { grid-template-columns: 1fr; } .ua-st-body { grid-template-columns: 1fr; } }
+
+/* ---------- 2026-12 refresh: one-line header, hero buttons, publication cards ---------- */
+.brand { white-space: nowrap; }
+.nav { flex-wrap: nowrap; }
+.nav a { padding: 6px 11px; font-size: .97rem; white-space: nowrap; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.2em 0 .2em; }
+.btn-light { background: #fff; color: var(--brand); padding: 10px 22px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.btn-light:hover { background: #e6f6f8; color: var(--brand); }
+.btn-outline-light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.7); padding: 9px 22px; }
+.btn-outline-light:hover { background: rgba(255,255,255,.14); color: #fff; }
+.pub-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.pub-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; box-shadow: var(--shadow);
+  border-top: 4px solid var(--brand); display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; }
+.pub-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(16, 32, 48, .12); }
+.pub-card-meta { margin-bottom: .4em; }
+.pub-card-text { font-size: .97rem; line-height: 1.6; flex: 1; }
+.pub-card .doi { font-size: .9rem; font-weight: 600; }
+.chips li { transition: border-color .15s, color .15s; }
+.chips li:hover { border-color: var(--brand-2); color: var(--brand); }
+@media (max-width: 760px) { .hero-cta { justify-content: center; } }
+.hero .pl[href$=".pdf"] { display: none; }
