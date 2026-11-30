@@ -69,8 +69,8 @@ experience:
     roles:                  # several roles at one institute: shown under one heading
       - role: {en: "PhD Researcher", mr: "पीएच.डी. संशोधक"}
         place: {en: "IMD Pune · May 2023 to present", mr: "IMD पुणे · मे २०२३ ते सध्या"}
-        detail: {en: "PhD thesis: \"Extreme rainfall variability over India and its association with large-scale circulation\".",
-                 mr: "पीएच.डी. प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\" (Extreme rainfall variability over India and its association with large-scale circulation)."}
+        detail: {en: "PhD thesis: \"Extreme rainfall variability over India and its association with large-scale circulation\". Outcomes: how ENSO-MJO phases modulate monsoon extreme rainfall (International Journal of Climatology, 2025), and deep learning (CNN, CNN-LSTM) models that predict extreme rainfall circulation days over Vidarbha from large-scale reanalysis precursors (Bulletin of Atmospheric Science and Technology, accepted).",
+                 mr: "पीएच.डी. प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\" (Extreme rainfall variability over India and its association with large-scale circulation). फलित: ENSO-MJO टप्प्यांचा मान्सून अतिवृष्टीवरील प्रभाव (International Journal of Climatology, २०२५), आणि मोठ्या प्रमाणावरील रीॲनालिसिस संकेतांवरून विदर्भातील अतिवृष्टीचे अभिसरण दिवस ओळखणारी डीप लर्निंग (CNN, CNN-LSTM) मॉडेल (Bulletin of Atmospheric Science and Technology, स्वीकृत)."}
       - role: {en: "Project Scientist-II", mr: "प्रकल्प शास्त्रज्ञ-II"}
         place: {en: "Regional Meteorological Centre, Nagpur · January 2025 to April 2026", mr: "प्रादेशिक हवामान केंद्र, नागपूर · जानेवारी २०२५ ते एप्रिल २०२६"}
         detail: {en: "I was a member of the operational team that forecasts the daily weather for Vidarbha. I also worked on standard operating procedures (SOPs), a gridded PET dataset and climate change studies with CMIP6 models.",
