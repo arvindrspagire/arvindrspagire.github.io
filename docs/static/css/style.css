@@ -634,3 +634,37 @@ a:hover { color: var(--brand-2); text-decoration: underline; }
   .tq-ec { grid-column: 1 / -1; text-align: left; }
   .tq-ec::before { content: "ECMWF: "; }
 }
+
+/* ---------- Research page ---------- */
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+.theme { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; background: #fff; display: flex; flex-direction: column; }
+.theme:hover { border-color: #c3cfdc; }
+.theme-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.theme-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); }
+.theme-status { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 4px; }
+.theme-ongoing { color: #1b6e3a; background: #e6f4ea; }
+.theme-published { color: var(--brand); background: var(--brand-soft); }
+.theme h3 { font-size: 1.12rem; margin-bottom: .35em; }
+.theme p { font-size: .95rem; line-height: 1.6; margin-bottom: .6em; }
+.theme-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.theme-tags span { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 8px; }
+.theme-link { font-size: .9rem; font-weight: 600; margin-top: 8px; }
+@media (max-width: 640px) { .themes { grid-template-columns: 1fr; } }
+
+.pub-key { font-size: .88rem; margin-top: -.4em; }
+.pub-group { font-size: 1.05rem; margin: 1.6em 0 .6em; display: flex; align-items: center; gap: 8px; }
+.pub-count { font-family: var(--font); font-size: .75rem; font-weight: 600; color: var(--muted); background: #f0f2f5; border-radius: 10px; padding: 0 8px; }
+.pub-entries { list-style: none; padding: 0; margin: 0; }
+.pub-entries li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pub-entries li:last-child { border-bottom: 0; }
+.pub-entries .pub-year { font-weight: 600; color: var(--brand); padding-top: 1px; }
+.pub-cite { margin: 0 0 4px; line-height: 1.6; }
+.pub-cite strong { color: #111; }
+.pub-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .88rem; }
+.pub-meta .pub-status { margin-left: 0; }
+.pub-meta .pub-note { display: inline; margin: 0; }
+/* taluka name label on the forecast maps */
+.tq-lab { pointer-events: none; }
+.tq-lab rect { fill: #1f2328; opacity: .88; }
+.tq-lab text { fill: #fff; font-family: var(--font); font-weight: 600; }
+.tq-lab.hover rect { fill: #1a4d8f; }
