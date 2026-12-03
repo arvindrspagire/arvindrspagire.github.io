@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // English by default; मराठी if chosen before (localStorage) or asked for with ?lang=mr; set before first paint
+    (function () {
+      var q = /[?&]lang=(en|mr)\b/.exec(location.search), l = q && q[1];
+      try { if (l) localStorage.setItem('lang', l); else l = localStorage.getItem('lang'); } catch (e) {}
+      if (l === 'mr') document.documentElement.lang = 'mr';
+    })();
+  </script>
+  <title data-mr="हवामान अंदाजासोबत कांदा पिकाचे नियोजन: मध्य महाराष्ट्रासाठी मार्गदर्शक | अरविंद पागिरे">Planning the onion crop with weather forecasts: a guide for Central Maharashtra | Arvind Pagire</title>
+  <meta name="description" content="How onion responds to temperature, day length, rain and humidity; which forecast (nowcast, 5-day, extended, seasonal) to use for which decision; and how to use it at every stage of the kharif, rangda and rabi onion crop, from nursery to storage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/css/style.css?v=74d01654">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">
+        <span><span class="l-en">Arvind Pagire</span><span class="l-mr" lang="mr">अरविंद पागिरे</span></span>
+      </a>
+      <button type="button" id="lang-btn" class="lang-btn" aria-label="Switch language / भाषा बदला">
+        <span class="l-en" lang="mr">मराठी</span><span class="l-mr" lang="en">English</span>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+      <nav class="nav">
+        <a href="../../index.html"><span class="l-en">Home</span><span class="l-mr" lang="mr">मुख्यपृष्ठ</span></a>
+        <a href="../../about/index.html"><span class="l-en">About</span><span class="l-mr" lang="mr">माझ्याविषयी</span></a>
+        <a href="../../publications/index.html"><span class="l-en">Research</span><span class="l-mr" lang="mr">संशोधन</span></a>
+        <a href="../../forecast/index.html"><span class="l-en">AI forecast</span><span class="l-mr" lang="mr">AI अंदाज</span></a>
+        <a href="../../static/cv/Arvind_Pagire_CV.pdf">CV</a>
+        <a href="../../contact/index.html"><span class="l-en">Contact</span><span class="l-mr" lang="mr">संपर्क</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+<article class="article">
+  <p class="muted"><a href="../../blog/index.html"><span class="l-en">← All posts</span><span class="l-mr" lang="mr">← सर्व लेख</span></a></p>
+  <h1><span class="l-en">Planning the onion crop with weather forecasts: a guide for Central Maharashtra</span><span class="l-mr" lang="mr">हवामान अंदाजासोबत कांदा पिकाचे नियोजन: मध्य महाराष्ट्रासाठी मार्गदर्शक</span></h1>
+  <p class="muted byline"><span class="l-en">Arvind Pagire</span><span class="l-mr" lang="mr">अरविंद पागिरे</span> · <time datetime="2026-12-03"><span class="l-en">Thursday, 3 December 2026</span><span class="l-mr" lang="mr">गुरुवार, ३ डिसेंबर २०२६</span></time></p>
+  <p class="lang-note l-en">This page is written in Marathi.</p><div class="prose" lang="mr"><h2>प्रस्तावना: कांदा, मध्य महाराष्ट्र आणि हवामान</h2>
+<p>महाराष्ट्र हे देशातील सर्वात मोठे कांदा उत्पादक राज्य आहे. २०१९-२० मध्ये देशाच्या एकूण कांदा उत्पादनापैकी सुमारे <strong>४२ टक्के</strong> उत्पादन महाराष्ट्रात झाले [1]. यातील मोठा वाटा मध्य महाराष्ट्रातील नाशिक, अहिल्यानगर, पुणे आणि सोलापूर जिल्ह्यांचा आहे.</p>
+<p>कांदा हवामानाला अतिशय संवेदनशील पीक आहे. रोपवाटिकेत जास्त पाऊस, कंद पोसताना ढगाळ-दमट हवा, किंवा काढणीच्या वेळी अवकाळी पाऊस आणि गारपीट, यापैकी एक घटनाही उत्पादन आणि साठवणक्षमता दोन्ही कमी करते. उदाहरणार्थ, २०२५-२६ मध्ये नाशिक जिल्ह्यातील उन्हाळी कांदा उत्पादनात सुमारे <strong>२९ टक्के घट</strong> अपेक्षित होती. लागवडीचे क्षेत्र घटणे आणि १९ मार्च ते २ एप्रिल दरम्यानचा अवकाळी पाऊस व गारपीट ही त्याची कारणे होती [2].</p>
+<p>या लेखात आधी कांदा पिकाचे हवामानाशी असलेले नाते (थोडे पीकशास्त्र) पाहू. मग हवामान अंदाजाचे प्रकार आणि खरीप, रांगडा व रब्बी हंगामात प्रत्येक टप्प्यावर अंदाज कसा वापरायचा ते पाहू.</p>
+<hr />
+<h2>कांदा पीक आणि हवामान: पीकशास्त्राची थोडक्यात ओळख</h2>
+<p>कांदा हे मुळात थंड हवामानातील पीक आहे. पानांच्या वाढीसाठी त्याला कमी तापमान आणि लहान दिवस लागतो, तर कंद पोसण्यासाठी तुलनेने जास्त तापमान आणि मोठा दिवस लागतो [3]. म्हणूनच प्रत्येक हंगामातील हवामान कांद्याचे उत्पादन आणि गुणवत्ता ठरवते.</p>
+<h3>तापमान, दिवसाची लांबी आणि पाऊस</h3>
+<table>
+<thead>
+<tr>
+  <th>पिकाचा टप्पा</th>
+  <th>अनुकूल हवामान</th>
+  <th>हवामान बिघडल्यास परिणाम</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>पानांची (शाकीय) वाढ</td>
+  <td>१५ ते २१°C तापमान [4]</td>
+  <td>सुरुवातीला खूप कमी तापमान असल्यास डोंगळे येतात (बोल्टिंग) [4]</td>
+</tr>
+<tr>
+  <td>कंद पोसणे</td>
+  <td>२० ते २५°C तापमान; वाढ, विकास आणि कंद बांधणीसाठी किमान १० तास प्रकाश [4]</td>
+  <td>रब्बीत अचानक तापमान वाढल्यास पीक लवकर तयार होते आणि कंद लहान राहतात [4]</td>
+</tr>
+<tr>
+  <td>कंद पोसण्याच्या काळातील पाऊस</td>
+  <td>या काळात ३०० ते ४०० मिमीपेक्षा कमी पाऊस असलेल्या भागात कंद उत्पादन यशस्वी होते [5]</td>
+  <td>सततचा जोरदार पाऊस, पाणी साचणे, ढगाळ आणि दमट हवामान नुकसानकारक ठरते [5]</td>
+</tr>
+<tr>
+  <td>संपूर्ण वाढीचा काळ</td>
+  <td>सुमारे ७०% सापेक्ष आर्द्रता [3]</td>
+  <td>जास्त आर्द्रतेत पानांवरील रोग वाढतात (खाली पाहा)</td>
+</tr>
+</tbody>
+</table>
+<h3>महाराष्ट्रातील कांद्याचे हंगाम</h3>
+<p>महाराष्ट्रात कांदा तीन मुख्य हंगामांत घेतला जातो. देशाच्या कांदा उत्पादनात रब्बीचा वाटा सुमारे ६०% असून खरीप आणि रांगडा यांचा वाटा प्रत्येकी सुमारे २०% आहे [6].</p>
+<table>
+<thead>
+<tr>
+  <th>हंगाम</th>
+  <th>रोपे टाकणे</th>
+  <th>पुनर्लागवड</th>
+  <th>काढणी</th>
+  <th>हवामानाचा मुख्य धोका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>खरीप</td>
+  <td>मे-जून</td>
+  <td>जुलै-ऑगस्ट</td>
+  <td>ऑक्टोबर-डिसेंबर</td>
+  <td>सततचा पाऊस, ढगाळ हवा, रोग</td>
+</tr>
+<tr>
+  <td>रांगडा (उशिरा खरीप)</td>
+  <td>ऑगस्ट-सप्टेंबर</td>
+  <td>ऑक्टोबर-नोव्हेंबर</td>
+  <td>जानेवारी-मार्च</td>
+  <td>परतीचा पाऊस, थंडीतील चढ-उतार</td>
+</tr>
+<tr>
+  <td>रब्बी (उन्हाळी)</td>
+  <td>ऑक्टोबर-नोव्हेंबर</td>
+  <td>डिसेंबर-जानेवारी</td>
+  <td>एप्रिल-मे</td>
+  <td>अवकाळी पाऊस, गारपीट, उष्णतेची लाट</td>
+</tr>
+</tbody>
+</table>
+<p>हंगामांच्या महिन्यांचा स्रोत: [3]. खरीप हंगामात ढगाळ हवा आणि सततची रिपरिप यांमुळे पानांवरील आणि जमिनीतून येणारे रोग वाढतात [6].</p>
+<h3>हवामान आणि रोग-किडी</h3>
+<ul>
+<li><strong>जांभळा करपा (<em>Alternaria porri</em>):</strong> २१ ते ३०°C तापमान आणि ८० ते ९०% सापेक्ष आर्द्रता असलेल्या उष्ण-दमट हवामानात हा रोग वाढतो. खरीप हंगामात त्याचा प्रादुर्भाव जास्त असतो [7].</li>
+<li><strong>स्टेमफिलियम करपा (<em>Stemphylium vesicarium</em>):</strong> हा रोग बुरशीमुळे होतो. १०°C ते २६°C अशा मोठ्या तापमान श्रेणीत पानांना संसर्ग होऊ शकतो [9].</li>
+<li><strong>फुलकिडे (थ्रिप्स):</strong> थ्रिप्सने पाने खरवडलेल्या कांद्यावर जांभळ्या करप्याचे डाग जास्त संख्येने आणि मोठ्या आकाराचे येतात, असे प्रयोगात दिसले आहे [8]. म्हणून किडीचे नियंत्रण हे रोग नियंत्रणाचाच भाग आहे.</li>
+</ul>
+<p>याचा व्यवहारातील अर्थ असा: पुढील ५ दिवसांच्या अंदाजात सलग ढगाळ, दमट (आर्द्रता ८०% पेक्षा जास्त) आणि उबदार हवामान दिसले, तर पानांवर करप्याचा धोका वाढतो. अशा वेळी कृषी विद्यापीठाच्या शिफारशीनुसार प्रतिबंधक फवारणीचे नियोजन करा.</p>
+<hr />
+<h2>हवामान अंदाजाचे प्रकार आणि त्यांचा उपयोग</h2>
+<p>प्रत्येक अंदाज वेगळ्या कालावधीसाठी असतो, म्हणून प्रत्येकाचा उपयोगही वेगळा असतो. जितका दूरचा अंदाज, तितका तो कमी तपशीलवार आणि जास्त अनिश्चित असतो.</p>
+<table>
+<thead>
+<tr>
+  <th>अंदाजाचा प्रकार</th>
+  <th>कालावधी</th>
+  <th>काय सांगतो</th>
+  <th>शेतीतील निर्णय</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>तात्कालिक अंदाज (नाऊकास्ट)</td>
+  <td>पुढील ३ ते ६ तास</td>
+  <td>गडगडाट, वीज, गारपीट, जोरदार सरी</td>
+  <td>फवारणी थांबवणे, जनावरे आणि माणसे सुरक्षित ठिकाणी नेणे, कापलेला माल झाकणे</td>
+</tr>
+<tr>
+  <td>अल्प-मध्यम पल्ल्याचा अंदाज</td>
+  <td>पुढील १ ते ५ दिवस (जिल्हा आणि तालुका स्तरावर)</td>
+  <td>पाऊस, तापमान, आर्द्रता, वाऱ्याचा वेग</td>
+  <td>पेरणी, खत, फवारणी, सिंचन आणि काढणीचे दिवस ठरवणे</td>
+</tr>
+<tr>
+  <td>विस्तारित पल्ल्याचा अंदाज</td>
+  <td>पुढील २ ते ४ आठवडे</td>
+  <td>आठवडानिहाय पाऊस सरासरीपेक्षा जास्त की कमी</td>
+  <td>पेरणीची तयारी, पाणीसाठ्याचे नियोजन, दुबार पेरणीची तयारी</td>
+</tr>
+<tr>
+  <td>हंगामी अंदाज</td>
+  <td>पूर्ण हंगाम (उदा. जून ते सप्टेंबर)</td>
+  <td>हंगामातील एकूण पाऊस सरासरीपेक्षा जास्त, सरासरी की कमी असण्याची शक्यता</td>
+  <td>पीक आणि वाणाची निवड, बियाणे आणि खताची आगाऊ खरेदी</td>
+</tr>
+</tbody>
+</table>
+<p>भारतीय हवामान विभाग (IMD) दर आठवड्याला पुढील दोन आठवड्यांचा विस्तारित पल्ल्याचा अंदाज प्रसिद्ध करतो. शेतीसाठी हा अंदाज २०१४ पासून प्रायोगिक स्वरूपात वापरला गेला आणि २०१८ पासून नियमित सेवा म्हणून उपलब्ध आहे [10].</p>
+<blockquote>
+<p><strong>एक सोपा नियम लक्षात ठेवा:</strong> हंगामी अंदाज कोणते पीक घ्यायचे ते ठरवण्यासाठी, विस्तारित अंदाज तयारीसाठी, आणि ५ दिवसांचा अंदाज प्रत्यक्ष काम कोणत्या दिवशी करायचे ते ठरवण्यासाठी वापरा.</p>
+</blockquote>
+<h3>अंदाज आणि कृषी सल्ला कुठे मिळतो</h3>
+<p>शेतकऱ्यांसाठी सर्वात उपयोगी स्रोत म्हणजे IMD ची <strong>ग्रामीण कृषी मौसम सेवा (GKMS)</strong>. या योजनेत जिल्हा आणि तालुका स्तरावर पुढील ५ दिवसांचा अंदाज तयार होतो. त्यावर आधारित कृषी सल्ला दर मंगळवारी आणि शुक्रवारी कृषी विद्यापीठे, ICAR संस्था आणि कृषी विज्ञान केंद्रांतील (KVK) कृषी-हवामान केंद्रे देतात [11]. पिकानुसार सल्ला IMD च्या कृषी सल्ला पोर्टलवरही पाहता येतो [13].</p>
+<ul>
+<li><strong>मेघदूत ॲप:</strong> जिल्ह्यासाठी पिकानुसार कृषी सल्ला आणि ५ दिवसांचा अंदाज, मराठीतही उपलब्ध.</li>
+<li><strong>मौसम ॲप:</strong> स्थानिक अंदाज, जिल्हानिहाय इशारे आणि तात्कालिक अंदाज (नाऊकास्ट).</li>
+<li><strong>दामिनी ॲप:</strong> आपल्या भागात वीज पडण्याचा धोका असल्यास आधी सूचना देते.</li>
+<li><strong>mKisan SMS:</strong> नोंदणी केलेल्या शेतकऱ्यांच्या मोबाइलवर कृषी सल्ला येतो.</li>
+<li><strong>कृषी विद्यापीठांचे बुलेटिन:</strong> महात्मा फुले (राहुरी), पंजाबराव देशमुख (अकोला), वसंतराव नाईक (परभणी) आणि बाळासाहेब सावंत (दापोली) कृषी विद्यापीठे जिल्हानिहाय मराठी कृषी सल्ला प्रसिद्ध करतात.</li>
+</ul>
+<p><strong>कांद्यासाठी खास:</strong> राजगुरुनगर (जि. पुणे) येथील ICAR-कांदा व लसूण संशोधन संचालनालय (DOGR) कांद्याचे वाण, लागवड आणि साठवणीबद्दल शिफारसी प्रसिद्ध करते. हवामान अंदाजासोबत त्यांच्या शिफारसी वापरल्यास निर्णय अधिक अचूक होतो.</p>
+<p>सोशल मीडियावर फिरणारे &quot;खासगी&quot; अंदाज वापरताना तो कोणी दिला, कोणत्या भागासाठी आहे आणि किती दिवसांसाठी आहे हे तपासा. अधिकृत अंदाज आणि कृषी विद्यापीठाचा सल्ला हाच निर्णयाचा आधार असावा.</p>
+<hr />
+<h2>कांद्याच्या प्रत्येक टप्प्यावर अंदाजाचा वापर</h2>
+<p>रोपवाटिकेपासून साठवणीपर्यंत प्रत्येक कामाआधी पुढील ५ दिवसांचा अंदाज आणि गरजेनुसार दोन आठवड्यांचा विस्तारित अंदाज पाहणे ही सवय सर्वात जास्त फायदा देते.</p>
+<h3>१. हंगाम आणि वाणाची निवड</h3>
+<p>मे महिन्यात IMD चा मान्सूनचा हंगामी अंदाज आणि ENSO (एल निनो/ला निना) स्थिती पाहा. खरीपात सरासरीपेक्षा जास्त पावसाची शक्यता असेल, तर खरीप कांद्याखालील क्षेत्र मर्यादित ठेवा आणि पाण्याचा चांगला निचरा होणारी जमीन निवडा. खरीप आणि रांगडा कांद्याची टिकावक्षमता कमी असते आणि तो लवकर विकावा लागतो [2]. त्यामुळे साठवणीचे नियोजन मुख्यतः रब्बी कांद्याभोवती करा.</p>
+<h3>२. रोपवाटिका</h3>
+<p>रोपे नेहमी गादीवाफ्यावर टाका. जमिनीत जास्त ओलावा, मध्यम तापमान आणि जास्त आर्द्रता असल्यास रोपे कुजण्याचा (डॅम्पिंग-ऑफ) रोग वाढतो [7]. मुसळधार पावसाचा इशारा असेल तर वाफ्यांभोवती चर काढून पाण्याचा निचरा आधीच करा आणि त्या दिवशी पाणी देऊ नका.</p>
+<h3>३. पुनर्लागवड</h3>
+<p>खरीपात पुरेसा पाऊस आणि जमिनीत वापसा आल्यावरच लागवड करा. कृषी विद्यापीठाचा सर्वसाधारण सल्ला असा आहे की २-३ दिवसांत ७५ ते १०० मिमी पाऊस आणि वापसा याशिवाय खरीप पेरणी करू नये [12]. पुढील २-३ दिवसांत जोरदार पावसाचा इशारा असेल तर लागवड थोडी पुढे ढकला. रब्बी लागवडीवेळी थंडीच्या लाटेचा अंदाज पाहा, कारण सुरुवातीला खूप कमी तापमानामुळे डोंगळे येण्याचा धोका वाढतो [4].</p>
+<h3>४. खते आणि सिंचन</h3>
+<p>पुढील २-३ दिवसांत जोरदार पावसाचा अंदाज असेल तर नत्रयुक्त खताचा हप्ता देऊ नका, कारण ते वाहून जाते. चांगल्या पावसाचा अंदाज असेल तर पाणी देणे पुढे ढकला. रब्बीत कंद पोसताना तापमान अचानक वाढणार असेल, तर कंद लहान राहण्याचा धोका असतो [4]. अशा वेळी सिंचनाचे अंतर कमी करा.</p>
+<h3>५. फवारणी: करपा आणि फुलकिडे</h3>
+<p>फवारणी कोरड्या दिवशी करा, आणि त्यानंतर किमान ६ तास पाऊस नसावा. वाऱ्याचा वेग जास्त असेल तर फवारणी टाळा. अंदाजात ढगाळ, दमट आणि २१ ते ३०°C हवामान दिसले तर जांभळ्या करप्याचा धोका वाढतो [7]. अशा वेळी रोग दिसण्याआधीच शिफारसीनुसार प्रतिबंधक फवारणी करा. फुलकिड्यांनी पाने खरवडलेली असतील तर करपा जास्त वाढतो [8], म्हणून किडीवर नियमित लक्ष ठेवा.</p>
+<h3>६. काढणी, सुकवणी आणि साठवण</h3>
+<p>रब्बी कांद्याची काढणी एप्रिल-मेमध्ये होते, आणि त्याच काळात अवकाळी पाऊस व गारपिटीचा धोका असतो. काढणीपूर्वी दोन आठवड्यांचा विस्तारित अंदाज आणि ५ दिवसांचा अंदाज पाहा. कोरड्या हवामानात काढणी करून कंद शेतात आणि सावलीत सुकवा (क्युअरिंग). पाऊस किंवा गारपीट येणार असेल, तर काढलेला कांदा ताडपत्रीने झाका किंवा चाळीत हलवा. ओलसर कांदा साठवणीत सडतो, म्हणून पावसाळ्यात कांदा चाळीत हवा खेळती राहील याची काळजी घ्या.</p>
+<hr />
+<h2>कांदा पीक-हवामान दिनदर्शिका</h2>
+<p>मध्य महाराष्ट्रात वर्षभर कुठला ना कुठला कांदा शेतात असतो, म्हणून कोणत्या महिन्यात कोणता टप्पा आणि कोणता हवामान धोका असतो ते एका नजरेत दिसणे उपयोगी ठरते.</p>
+<table>
+<thead>
+<tr>
+  <th>महिना</th>
+  <th>शेतातील टप्पे</th>
+  <th>मुख्य हवामान धोका</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>जानेवारी</td>
+  <td>रब्बी पुनर्लागवड व वाढ; रांगडा काढणी</td>
+  <td>थंडीतील चढ-उतार</td>
+</tr>
+<tr>
+  <td>फेब्रुवारी</td>
+  <td>रब्बी वाढ; रांगडा काढणी</td>
+  <td>तापमानातील चढ-उतार</td>
+</tr>
+<tr>
+  <td>मार्च</td>
+  <td>रब्बी कंद पोसणे; रांगडा काढणी</td>
+  <td>अवकाळी पाऊस, गारपीट, अचानक तापमानवाढ</td>
+</tr>
+<tr>
+  <td>एप्रिल</td>
+  <td>रब्बी काढणी व सुकवणी</td>
+  <td>अवकाळी पाऊस, गारपीट, उष्णतेची लाट</td>
+</tr>
+<tr>
+  <td>मे</td>
+  <td>रब्बी काढणी व साठवण; खरीप रोपे</td>
+  <td>उष्णतेची लाट, मान्सूनपूर्व पाऊस</td>
+</tr>
+<tr>
+  <td>जून</td>
+  <td>खरीप रोपवाटिका; रब्बी कांदा चाळीत</td>
+  <td>मुसळधार पाऊस, चाळीत ओलावा</td>
+</tr>
+<tr>
+  <td>जुलै</td>
+  <td>खरीप पुनर्लागवड</td>
+  <td>सततचा पाऊस, पाणी साचणे</td>
+</tr>
+<tr>
+  <td>ऑगस्ट</td>
+  <td>खरीप वाढ; रांगडा रोपे</td>
+  <td>ढगाळ-दमट हवा, करपा</td>
+</tr>
+<tr>
+  <td>सप्टेंबर</td>
+  <td>खरीप वाढ; रांगडा रोपे</td>
+  <td>अतिवृष्टी, करपा</td>
+</tr>
+<tr>
+  <td>ऑक्टोबर</td>
+  <td>खरीप काढणी; रांगडा पुनर्लागवड; रब्बी रोपे</td>
+  <td>परतीचा पाऊस</td>
+</tr>
+<tr>
+  <td>नोव्हेंबर</td>
+  <td>खरीप काढणी; रांगडा पुनर्लागवड; रब्बी रोपे</td>
+  <td>परतीचा पाऊस, थंडीची सुरुवात</td>
+</tr>
+<tr>
+  <td>डिसेंबर</td>
+  <td>खरीप काढणी; रब्बी पुनर्लागवड</td>
+  <td>थंडीची लाट</td>
+</tr>
+</tbody>
+</table>
+<p>हंगामांचे महिने [3] वर आधारित आहेत; स्थानिक पावसानुसार ते काही आठवडे मागे-पुढे होतात. नियम सोपा आहे: कोणताही टप्पा धोक्याच्या काळाशी जुळत असेल, तेव्हा दोन आठवड्यांचा विस्तारित अंदाज आणि ५ दिवसांचा अंदाज नियमित पाहा.</p>
+<hr />
+<h2>पुरावा: अंदाज वापरल्याने कार्यक्षमता वाढते</h2>
+<p>हवामान-आधारित कृषी सल्ला पाळणाऱ्या शेतकऱ्यांचे उत्पन्न वाढते आणि पाणी, खत व फवारणीचा अनावश्यक खर्च टळतो, हे स्वतंत्र अभ्यासांनी दाखवून दिले आहे.</p>
+<table>
+<thead>
+<tr>
+  <th>अभ्यास</th>
+  <th>काय तपासले</th>
+  <th>मुख्य निष्कर्ष</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>नॅशनल कौन्सिल फॉर अॅप्लायड इकॉनॉमिक रिसर्च (NCAER), २०१६ [14]</td>
+  <td>IMD च्या कृषी-हवामान सल्ला सेवेचा शेतकऱ्यांना होणारा आर्थिक फायदा</td>
+  <td>सल्ल्यामुळे वाढलेला नफा शेतकऱ्यांच्या निव्वळ उत्पन्नाच्या सुमारे २५% इतका असल्याचा अंदाज</td>
+</tr>
+<tr>
+  <td>NCAER, २०२० (मान्सून मिशन आणि HPC गुंतवणुकीचा अभ्यास) [15]</td>
+  <td>सल्ल्यानुसार काळजी घेणाऱ्या शेतकऱ्यांचे उत्पन्न</td>
+  <td>सुमारे ९८% शेतकऱ्यांनी नऊपैकी किमान एका पद्धतीत बदल केला; काळजी घेणाऱ्यांनी उत्पन्नात ५०% पर्यंत वाढ नोंदवली</td>
+</tr>
+<tr>
+  <td>WMO, २०२६: नाशिकची द्राक्षशेती (२०२३) [10]</td>
+  <td>पावसाचे अंदाज, उपग्रहातून मातीतील ओलावा आणि मॉडेलवर आधारित सिंचन सल्ला</td>
+  <td>उत्पादन न घटता पाण्याची बचत: पावसाळी हंगामात २० ते ४५%, कोरड्या हंगामात १७ ते ३५%</td>
+</tr>
+</tbody>
+</table>
+<p>हे आकडे कांद्यासाठी स्वतंत्रपणे मोजलेले नाहीत. तरी ते एकाच दिशेने बोट दाखवतात. अंदाजानुसार कामांची वेळ ठरवली तर तेच उत्पादन कमी पाणी आणि कमी खर्चात मिळते. हाच कार्यक्षमतेचा अर्थ आहे.</p>
+<hr />
+<h2>अंदाज कसा वाचावा आणि त्याच्या मर्यादा</h2>
+<p>हवामान अंदाज हा &quot;नक्की काय होईल&quot; हे नाही, तर &quot;कशाची शक्यता किती&quot; हे सांगतो. हा फरक समजला तर अंदाजावरचा विश्वास आणि त्याचा वापर दोन्ही सुधारतात.</p>
+<ul>
+<li><strong>शक्यतेची टक्केवारी:</strong> &quot;७०% पावसाची शक्यता&quot; म्हणजे अशाच हवामानातील दहापैकी साधारण सात दिवशी पाऊस पडतो. उरलेल्या तीन दिवशी पडत नाही. म्हणून काम लांबणीवर टाकता येणारे असेल तरच कमी शक्यतेला दुर्लक्ष करा.</li>
+<li><strong>व्याप्ती:</strong> &quot;तुरळक ठिकाणी&quot; म्हणजे जिल्ह्यातील थोड्याच भागात, तर &quot;बहुतेक ठिकाणी&quot; म्हणजे मोठ्या भागात पाऊस. तुरळक पावसाचा अंदाज असूनही आपल्या शेतात पाऊस न पडणे हे स्वाभाविक आहे.</li>
+<li><strong>इशाऱ्यांचे रंग:</strong> हिरवा कोणताही इशारा नाही, पिवळा सावध राहा, नारिंगी तयार राहा, लाल तात्काळ कृती करा.</li>
+<li><strong>अंदाज अद्ययावत ठेवा:</strong> अंदाज रोज बदलतो. कामाच्या आदल्या दिवशी आणि त्याच दिवशी सकाळी तो पुन्हा पाहा.</li>
+</ul>
+<p>अंदाजाच्या काही स्पष्ट मर्यादा आहेत. पहिल्या १-३ दिवसांचा अंदाज सर्वात विश्वासार्ह असतो, आणि दिवस वाढतात तसतशी अचूकता कमी होते. मुसळधार पाऊस नक्की कोणत्या गावात पडेल हे आधी सांगणे अजूनही कठीण आहे. गडगडाटी वादळे तर काही तासांत तयार होतात, म्हणून त्यांच्यासाठी तात्कालिक अंदाज आणि दामिनी इशारा जास्त उपयोगी ठरतो. अंदाजाला आपला स्थानिक अनुभव आणि शेतातील ओलावा यांची जोड द्या.</p>
+<hr />
+<h2>उदाहरण: अहिल्यानगर जिल्ह्यातील रब्बी कांदा</h2>
+<p><em>हे काल्पनिक उदाहरण आहे.</em> अहिल्यानगर जिल्ह्यातील सुनीलराव दोन एकर रब्बी कांदा घेतात आणि तो साठवून नंतर विकतात. हंगामभर ते अंदाज कसा वापरतात ते पाहू.</p>
+<ol>
+<li><strong>ऑक्टोबर (रोपवाटिका):</strong> विस्तारित अंदाजात परतीच्या पावसाचा आठवडा दिसतो. ते गादीवाफ्यांचा निचरा नीट करतात आणि पावसाचा जोर कमी झाल्यावर बी टाकतात.</li>
+<li><strong>डिसेंबर (पुनर्लागवड):</strong> ५ दिवसांच्या अंदाजात किमान तापमान खूप खाली जाणार नसल्याचे दिसते. ते ठरलेल्या वेळी लागवड करतात.</li>
+<li><strong>जानेवारी (खत आणि फवारणी):</strong> सलग तीन दिवस ढगाळ आणि दमट हवामानाचा अंदाज येतो. ते करपा प्रतिबंधक फवारणी कोरड्या दिवशी आधीच करतात आणि फुलकिड्यांसाठी पिकाची पाहणी वाढवतात.</li>
+<li><strong>मार्च (कंद पोसणे):</strong> तापमान वेगाने वाढणार असल्याचा अंदाज असतो. ते सिंचनाचे अंतर कमी करतात.</li>
+<li><strong>एप्रिल (काढणी):</strong> विस्तारित अंदाजात दुसऱ्या आठवड्यात गडगडाटी पाऊस आणि गारपिटीची शक्यता दिसते. ते काढणी काही दिवस आधी उरकतात आणि सुकवलेला कांदा वेळेत चाळीत हलवतात.</li>
+</ol>
+<p>या उदाहरणातून दिसते की अंदाज पावसावर नियंत्रण देत नाही. पण कामाची वेळ योग्य ठरवल्याने उत्पादन, गुणवत्ता आणि साठवणक्षमता तिन्ही वाचतात.</p>
+<hr />
+<h2>कांदा उत्पादकांसाठी सोपी कृती-सूची</h2>
+<ul>
+<li>☐ मेघदूत, मौसम आणि दामिनी ॲप फोनमध्ये घ्या आणि आपला जिल्हा निवडा.</li>
+<li>☐ दर मंगळवारी आणि शुक्रवारी येणारा कांदा पिकासाठीचा कृषी सल्ला वाचा.</li>
+<li>☐ हंगामी अंदाज पाहून खरीप, रांगडा आणि रब्बी कांद्याखालील क्षेत्र ठरवा.</li>
+<li>☐ रोपे गादीवाफ्यावर टाका आणि मुसळधार पावसाच्या इशाऱ्याआधी निचरा करा.</li>
+<li>☐ ढगाळ, दमट हवामानाचा अंदाज दिसला की करपा प्रतिबंधक फवारणी कोरड्या दिवशी करा.</li>
+<li>☐ काढणीपूर्वी दोन आठवड्यांचा अंदाज पाहा; अवकाळी पाऊस किंवा गारपिटीचा इशारा असेल तर काढणी आधी उरका.</li>
+<li>☐ कोरड्या हवामानात कंद नीट सुकवूनच चाळीत भरा.</li>
+<li>☐ आपल्या शेतातील पाऊस आणि कामांची नोंद ठेवा, पुढच्या हंगामात ती उपयोगी पडते.</li>
+</ul>
+<hr />
+<h2>समारोप</h2>
+<p>कांदा हे हवामानाला सर्वाधिक संवेदनशील नगदी पिकांपैकी एक आहे. त्यात हवामानामुळे होणारे नुकसान शेतातच नाही, तर साठवणीत आणि बाजारभावातही दिसते. अंदाज डोळे मिटून मानू नये, पण दुर्लक्षही करू नये. हवामान अंदाज, कृषी विद्यापीठ व DOGR च्या शिफारसी आणि आपला अनुभव एकत्र वापरला तर कांदा शेती अधिक सुरक्षित होते.</p>
+<hr />
+<h2>संदर्भ</h2>
+<ol>
+<li>National Horticulture Board (2020). <a href="https://www.nhb.gov.in/statistics/Reports/Monthly%20Report%20on%20Onion%20for%20May,%202020.pdf">Monthly Report on Onion for May, 2020</a>. NHB, Ministry of Agriculture &amp; Farmers Welfare, Govt. of India.</li>
+<li>FreshPlaza (2026). <a href="https://www.freshplaza.com/asia/article/9830862/indian-summer-onion-output-in-nashik-projected-to-fall-29/">Indian summer onion output in Nashik projected to fall 29%</a> (स्रोत: The Times of India).</li>
+<li>Vikaspedia. <a href="https://en.vikaspedia.in/agriculture/crop-production/package-of-practices/vegetables-1/onion-allium-cepa">Onion (Allium cepa): Package of practices</a>. MeitY, Govt. of India.</li>
+<li>National Horticulture Board. <a href="https://nhb.gov.in/pdf/vegetable/onion/oni012.pdf">Onion: Soil &amp; Climate</a>. NHB, Govt. of India.</li>
+<li>Bhardwaj, R. L. &amp; Parashar, A. (2023). <a href="https://epubs.icar.org.in/index.php/IndHort/article/view/130995">Kharif onion production: An economic security for western Rajasthan growers</a>. <em>Indian Horticulture</em>, ICAR.</li>
+<li>Gupta, P. K., Tiwari, S. K. &amp; Jankiram, T. (2023). <a href="https://epubs.icar.org.in/index.php/IndHort/article/view/103273">Onion bulb production through bulblets for enhancing farmers' income</a>. <em>Indian Horticulture</em>, ICAR.</li>
+<li>National Horticulture Board. <a href="https://www.nhb.gov.in/pdf/vegetable/onion/oni002.pdf">Onion: Diseases and their management</a>. NHB, Govt. of India.</li>
+<li><a href="https://doi.org/10.3389/fmicb.2024.1321921">Unravelling the synergistic interaction of <em>Thrips tabaci</em> and newly recorded <em>Thrips parvispinus</em> with <em>Alternaria porri</em> inciting onion purple blotch</a> (2024). <em>Frontiers in Microbiology</em>, 15:1321921.</li>
+<li>Chandel, R., Kamil, D., Singh, S., Kumar, A., Patel, R., Verma, P., Zimik, M. &amp; Khar, A. (2022). <a href="https://doi.org/10.3389/fpls.2022.1063685">Screening of short-day onions for resistance to Stemphylium leaf blight in the seed-to-bulb stage (stage I) and bulb-to-seed stage (stage II)</a>. <em>Frontiers in Plant Science</em>.</li>
+<li>World Meteorological Organization (१६ ऑक्टोबर २०२६). <a href="https://wmo.int/resources/meteoworld/meteoworld-october-2026/how-indian-farmers-use-weather-forecasts-plan-weeks-ahead">How Indian Farmers Use Weather Forecasts to Plan Weeks Ahead</a>. <em>MeteoWorld</em>.</li>
+<li>Press Information Bureau, Ministry of Earth Sciences (५ एप्रिल २०२३). <a href="https://www.moes.gov.in/sites/default/files/LS-English-5387-05042023.pdf">Weather Based Agro Advisory Services</a>.</li>
+<li>कृषी हवामानशास्त्र विभाग, कृषी महाविद्यालय पुणे (महात्मा फुले कृषी विद्यापीठ) (2022). <a href="https://mpkv.ac.in/Uploads/Weather/Solapur%20Marathi%2028.06.2022_20220628051435.pdf">हवामान अंदाजावर आधारित कृषी सल्ला: सोलापूर जिल्हा, २८.०६.२०२२</a>.</li>
+<li>India Meteorological Department, Agricultural Meteorology Division. <a href="https://imdagrimet.gov.in/cropAdvisory_3.php">Crop Specific Agromet Advisory (पोर्टल)</a>.</li>
+<li>Ministry of Earth Sciences (२८ जानेवारी २०१६). <a href="https://moes.gov.in/sites/default/files/Press_brief_presentation.pdf">Assessment of Socio-Economic Benefits of Agro-Meteorological and Ocean Services</a> (NCAER अभ्यासावरील पत्रकार सादरीकरण).</li>
+<li>Down To Earth (2020). <a href="https://www.downtoearth.org.in/agriculture/weather-advisories-drive-farmers-income-up-to-50--74110">Weather advisories drive farmers' income up to 50%</a> (NCAER अहवाल: <em>Estimating the economic benefits of investment in Monsoon Mission and HPC facilities</em>).</li>
+</ol>
+</div>
+<p class="tags"><span class="tag"><span class="l-en">Onion</span><span class="l-mr" lang="mr">कांदा</span></span><span class="tag"><span class="l-en">Agromet advisory</span><span class="l-mr" lang="mr">कृषी सल्ला</span></span><span class="tag"><span class="l-en">Forecast</span><span class="l-mr" lang="mr">हवामान अंदाज</span></span><span class="tag"><span class="l-en">Central Maharashtra</span><span class="l-mr" lang="mr">मध्य महाराष्ट्र</span></span><span class="tag"><span class="l-en">Farming</span><span class="l-mr" lang="mr">शेती</span></span></p></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p>© <span class="l-en">2026</span><span class="l-mr" lang="mr">२०२६</span> <span class="l-en">Arvind Pagire</span><span class="l-mr" lang="mr">अरविंद पागिरे</span> · <a href="mailto:arvind.pagire@tropmet.res.in">arvind.pagire@tropmet.res.in</a></p>
+        <p class="muted"><span class="l-en">Weather outreach (Marathi):</span><span class="l-mr" lang="mr">हवामान माहिती (मराठी):</span> <a href="../../alerts/index.html"><span class="l-en">Daily weather analysis</span><span class="l-mr" lang="mr">दैनंदिन हवामान विश्लेषण</span></a> · <a href="../../blog/index.html"><span class="l-en">Blog</span><span class="l-mr" lang="mr">ब्लॉग</span></a> · <span class="l-en">Official warnings:</span><span class="l-mr" lang="mr">अधिकृत इशारे:</span> <a href="https://mausam.imd.gov.in" rel="noopener">IMD</a> · <span class="l-en">Updated:</span><span class="l-mr" lang="mr">अद्ययावत:</span> <span class="l-en">3 December 2026</span><span class="l-mr" lang="mr">३ डिसेंबर २०२६</span></p>
+<p class="muted" id="visits" hidden><span class="l-en">Visits:</span><span class="l-mr" lang="mr">भेटी:</span> <span id="visit-count"></span></p>      </div>
+      <p class="profile-links compact">
+<a class="pl" href="/static/cv/Arvind_Pagire_CV.pdf" target="_blank"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>CV (PDF)</span></a><a class="pl" href="https://scholar.google.com/citations?user=vkmoTSkAAAAJ&amp;hl=en" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Google Scholar</span></a><a class="pl" href="https://www.linkedin.com/in/arvind-pagire-4a34b8102/" rel="noopener" target="_blank"><span class="li-ico" aria-hidden="true">in</span><span>LinkedIn</span></a><a class="pl" href="https://orcid.org/0009-0000-4938-0567" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 10v7M9 7v.01M12.5 10v7h1.8a3.5 3.5 0 0 0 0-7z"/></svg><span>ORCID</span></a><a class="pl" href="https://x.com/arvind_weathLAB" rel="noopener" target="_blank"><span class="x-ico" aria-hidden="true">𝕏</span><span>@arvind_weathLAB</span></a>  <a class="pl" href="mailto:arvind.pagire@tropmet.res.in"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><span class="l-en">E-mail</span><span class="l-mr" lang="mr">ई-मेल</span></span></a>
+</p>
+    </div>
+  </footer>
+  <script>
+  // language switch: CSS shows .l-en or .l-mr from <html lang>; plain-text spots (title, <option>, placeholder) swap here
+  (function () {
+    var root = document.documentElement;
+    function apply() {
+      var mr = root.lang === 'mr';
+      document.querySelectorAll('[data-mr]').forEach(function (el) {
+        if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+        el.textContent = mr ? el.dataset.mr : el.dataset.en;
+      });
+      document.querySelectorAll('[data-mr-ph]').forEach(function (el) {
+        if (el.dataset.enPh === undefined) el.dataset.enPh = el.placeholder;
+        el.placeholder = mr ? el.dataset.mrPh : el.dataset.enPh;
+      });
+    }
+    document.getElementById('lang-btn').addEventListener('click', function () {
+      root.lang = root.lang === 'mr' ? 'en' : 'mr';
+      try { localStorage.setItem('lang', root.lang); } catch (e) {}
+      apply();
+    });
+    window.siteLang = { apply: apply };
+    apply();
+  })();
+  </script>
+  <script data-goatcounter="https://arvindpagire.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>
+  // total visits to the whole site, shown in the footer (hidden if GoatCounter cannot be reached).
+  // GoatCounter's own TOTAL lags behind, so add up the per-page counts (page list: pages.json from build.py)
+  // and keep the larger number; the sum is cached for 10 minutes so each visitor fetches it rarely.
+  (function () {
+    var gc = 'https://arvindpagire.goatcounter.com/counter/', key = 'gc-total', ttl = 600000;
+    function n(s) { return parseInt(String(s).replace(/[^0-9]/g, ''), 10) || 0; }
+    function get(path) {
+      return fetch(gc + encodeURIComponent(path) + '.json')
+        .then(function (r) { return r.ok ? r.json() : { count: 0 }; })
+        .then(function (d) { return n(d.count); }, function () { return 0; });
+    }
+    function show(total) {
+      document.getElementById('visit-count').textContent = total.toLocaleString('en-IN');
+      document.getElementById('visits').hidden = false;
+    }
+    try {
+      var c = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (c && Date.now() - c.t < ttl) { show(c.n); return; }
+    } catch (e) {}
+    fetch('../../pages.json').then(function (r) { return r.json(); }).then(function (paths) {
+      return Promise.all([get('TOTAL')].concat(paths.map(get)));
+    }).then(function (counts) {
+      var sum = counts.slice(1).reduce(function (a, b) { return a + b; }, 0);
+      var total = Math.max(counts[0], sum);
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), n: total })); } catch (e) {}
+      show(total);
+    }).catch(function () {});
+  })();
+  </script>
+</body>
+</html>
