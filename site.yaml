@@ -36,9 +36,9 @@ bio:
 
 # News on the home page, newest first. Keep it short (5 or 6 items).
 news:
-  - date: {en: "2026", mr: "२०२६"}
-    text: {en: "Paper on deep learning prediction of extreme rainfall circulation days accepted in Bulletin of Atmospheric Science and Technology (Springer Nature).",
-           mr: "अतिवृष्टीच्या अभिसरण दिवसांच्या डीप लर्निंग अंदाजावरील शोधनिबंध Bulletin of Atmospheric Science and Technology (Springer Nature) मध्ये स्वीकृत."}
+  - date: {en: "Dec 2026", mr: "डिसेंबर २०२६"}
+    text: {en: "Paper on deep learning prediction of extreme rainfall circulation days over Vidarbha published online in Bulletin of Atmospheric Science and Technology (Springer Nature), doi:10.1007/s42865-026-00156-y.",
+           mr: "विदर्भातील अतिवृष्टीच्या अभिसरण दिवसांच्या डीप लर्निंग अंदाजावरील शोधनिबंध Bulletin of Atmospheric Science and Technology (Springer Nature) मध्ये ऑनलाइन प्रकाशित, doi:10.1007/s42865-026-00156-y."}
   - date: {en: "May 2026", mr: "मे २०२६"}
     text: {en: "Joined the HPC-AIML team at IITM Pune as Project Scientist-I, working on hybrid AI modelling (NeuralGCM) and diffusion downscaling.",
            mr: "IITM पुणे येथील HPC-AIML टीममध्ये प्रकल्प शास्त्रज्ञ-I म्हणून रुजू; हायब्रिड AI मॉडेलिंग (NeuralGCM) व डिफ्युजन डाउनस्केलिंगवर काम."}
@@ -69,8 +69,8 @@ experience:
     roles:                  # several roles at one institute: shown under one heading
       - role: {en: "PhD Researcher", mr: "पीएच.डी. संशोधक"}
         place: {en: "IMD Pune · May 2023 to present", mr: "IMD पुणे · मे २०२३ ते सध्या"}
-        detail: {en: "PhD thesis: \"Extreme rainfall variability over India and its association with large-scale circulation\". Outcomes: how ENSO-MJO phases modulate monsoon extreme rainfall (International Journal of Climatology, 2025), and deep learning (CNN, CNN-LSTM) models that predict extreme rainfall circulation days over Vidarbha from large-scale reanalysis precursors (Bulletin of Atmospheric Science and Technology, accepted).",
-                 mr: "पीएच.डी. प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\" (Extreme rainfall variability over India and its association with large-scale circulation). फलित: ENSO-MJO टप्प्यांचा मान्सून अतिवृष्टीवरील प्रभाव (International Journal of Climatology, २०२५), आणि मोठ्या प्रमाणावरील रीॲनालिसिस संकेतांवरून विदर्भातील अतिवृष्टीचे अभिसरण दिवस ओळखणारी डीप लर्निंग (CNN, CNN-LSTM) मॉडेल (Bulletin of Atmospheric Science and Technology, स्वीकृत)."}
+        detail: {en: "PhD thesis: \"Extreme rainfall variability over India and its association with large-scale circulation\". Outcomes: how ENSO-MJO phases modulate monsoon extreme rainfall (International Journal of Climatology, 2025), and deep learning (CNN, CNN-LSTM) models that predict extreme rainfall circulation days over Vidarbha from large-scale reanalysis precursors (Bulletin of Atmospheric Science and Technology, 2026).",
+                 mr: "पीएच.डी. प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\" (Extreme rainfall variability over India and its association with large-scale circulation). फलित: ENSO-MJO टप्प्यांचा मान्सून अतिवृष्टीवरील प्रभाव (International Journal of Climatology, २०२५), आणि मोठ्या प्रमाणावरील रीॲनालिसिस संकेतांवरून विदर्भातील अतिवृष्टीचे अभिसरण दिवस ओळखणारी डीप लर्निंग (CNN, CNN-LSTM) मॉडेल (Bulletin of Atmospheric Science and Technology, २०२६)."}
       - role: {en: "Project Scientist-II", mr: "प्रकल्प शास्त्रज्ञ-II"}
         place: {en: "Regional Meteorological Centre, Nagpur · January 2025 to April 2026", mr: "प्रादेशिक हवामान केंद्र, नागपूर · जानेवारी २०२५ ते एप्रिल २०२६"}
         detail: {en: "I was a member of the operational team that forecasts the daily weather for Vidarbha. I also worked on standard operating procedures (SOPs), a gridded PET dataset and climate change studies with CMIP6 models.",
@@ -163,9 +163,8 @@ research_themes:
 publications:
   - type: journal
     year: 2026
-    text: "Pagire, A., Ratna, S. B., Chattopadhyay, R., Sreejith, O. P., & Acharya, N. (2026). Deep learning-based prediction of extreme rainfall circulation days over Vidarbha using large-scale reanalysis precursors. Bulletin of Atmospheric Science and Technology (Springer Nature)."
-    status: {en: "Accepted", mr: "स्वीकृत (Accepted)"}
-    note: {en: "The DOI will be added after publication", mr: "DOI प्रकाशनानंतर अद्ययावत केला जाईल"}   # once published: remove status/note and add doi: "10.1007/..."
+    text: "Pagire, A., Ratna, S. B., Chattopadhyay, R., Sreejith, O. P., & Acharya, N. (2026). Deep learning-based prediction of extreme rainfall circulation days over Vidarbha using large-scale reanalysis precursors. Bulletin of Atmospheric Science and Technology, 7(1), 38."
+    doi: "10.1007/s42865-026-00156-y"
   - type: journal
     year: 2025
     text: "Pagire, A., Ratna, S. B., Cherchi, A., Sanap, S. D., & Sreejith, O. P. (2025). ENSO-MJO interaction and its association with monsoon extreme rainfall events over the Indian region. International Journal of Climatology, 45(14), e70093."
