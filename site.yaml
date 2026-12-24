@@ -31,8 +31,8 @@ location:
 bio:
   - en: "I am a Project Scientist-I in the HPC-AIML team at the Indian Institute of Tropical Meteorology (IITM), Pune. I work on hybrid physics-machine learning weather models (fine-tuning NeuralGCM for Indian monsoon rainfall) and on generative diffusion downscaling (CorrDiff). My research covers extreme rainfall, Indian summer monsoon variability and AI-based short-range prediction, with more than five years of research and operational forecasting experience at IMD, IIRS (ISRO) and IITM."
     mr: "मी भारतीय उष्णदेशीय हवामानशास्त्र संस्था (IITM), पुणे येथील HPC-AIML टीममध्ये प्रकल्प शास्त्रज्ञ-I म्हणून सध्या डाउनस्केलिंग आणि हायब्रिड AI मॉडेलिंगवर (भौतिकशास्त्रावर आधारित हवामान मॉडेल आणि कृत्रिम बुद्धिमत्ता/मशीन लर्निंग यांची सांगड) काम करत आहे. हवामान विज्ञानातील पाच वर्षांहून अधिक अनुभवासह अल्पकालीन हवामान अंदाज आणि अतिवृष्टीच्या घटना हे माझे प्रमुख अभ्यासविषय आहेत."
-  - en: "I have submitted my PhD synopsis in Atmospheric Science and Technology at Savitribai Phule Pune University. My thesis is titled \"Extreme rainfall variability over India and its association with large-scale circulation\"."
-    mr: "सावित्रीबाई फुले पुणे विद्यापीठातून वातावरणशास्त्र व तंत्रज्ञान या विषयातील माझा पीएच.डी. सारांश (synopsis) सादर झाला आहे (प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\")."
+  - en: "I am completing my PhD in Atmospheric Science and Technology at Savitribai Phule Pune University. My thesis, \"Extreme rainfall variability over India and its association with large-scale circulation,\" is planned for submission in the first week of January 2027."
+    mr: "सावित्रीबाई फुले पुणे विद्यापीठातून वातावरणशास्त्र व तंत्रज्ञान विषयातील पीएच.डी. प्रबंध जानेवारी २०२७ च्या पहिल्या आठवड्यात सादर करण्याचे नियोजन आहे (प्रबंध: \"भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध\")."
 
 # News on the home page, newest first. Keep it short (5 or 6 items).
 news:
@@ -92,7 +92,7 @@ experience:
              mr: "भारतीय उन्हाळी मान्सूनमधील मोठ्या वातावरणीय अभिसरणाची उप-ऋतुकालीन परिवर्तनशीलता."}
 
 education:
-  - degree: {en: "Ph.D. (synopsis submitted; registered May 2023)", mr: "पीएच.डी. (सारांश (synopsis) सादर; नोंदणी मे २०२३)"}
+  - degree: {en: "Ph.D. (thesis submission planned: January 2027; registered May 2023)", mr: "पीएच.डी. (प्रबंध सादरीकरण नियोजित: जानेवारी २०२७; नोंदणी मे २०२३)"}
     field: {en: "Atmospheric Science and Technology", mr: "वातावरणशास्त्र व तंत्रज्ञान"}
     thesis: {en: "Thesis: Extreme rainfall variability over India and its association with large-scale circulation", mr: "प्रबंध: भारतातील अतिवृष्टीची परिवर्तनशीलता आणि तिचा मोठ्या प्रमाणावरील वातावरणीय अभिसरणाशी संबंध"}
     place: {en: "Savitribai Phule Pune University", mr: "सावित्रीबाई फुले पुणे विद्यापीठ"}
@@ -157,6 +157,29 @@ research_themes:
     text: {en: "How ENSO and MJO phases together change the odds of monsoon extreme rainfall over India, and how well coupled models forecast ENSO.",
            mr: "ENSO व MJO चे टप्पे मिळून भारतातील मान्सून अतिवृष्टीची शक्यता कशी बदलतात, आणि कपल्ड मॉडेल ENSO चा अंदाज किती अचूक देतात."}
     tags: ["ENSO", "MJO", "IMD gridded rainfall"]
+
+# Public, reviewer-accessible code and demonstrations. Do not list private projects here.
+projects:
+  - title: {en: "Deep learning for extreme rainfall prediction", mr: "अतिवृष्टी अंदाजासाठी डीप लर्निंग"}
+    text: {en: "CNN, CNN-LSTM and CNN-Transformer training and evaluation code for predicting extreme-rainfall circulation days from atmospheric predictors, with chronological data splits and reproducible training scripts.",
+           mr: "वातावरणीय predictors वरून अतिवृष्टीचे अभिसरण दिवस ओळखण्यासाठी CNN, CNN-LSTM आणि CNN-Transformer प्रशिक्षण व मूल्यमापन कोड; कालानुक्रमिक data splits आणि पुनरुत्पादनीय training scripts."}
+    tags: ["CNN-LSTM", "TensorFlow", "Model training", "Extreme rainfall"]
+    url: "https://github.com/arvindrspagire/extreme-rainfall-aiera-training"
+  - title: {en: "Seasonal forecast verification", mr: "ऋतुकालीन अंदाज पडताळणी"}
+    text: {en: "Python workflows for deterministic verification of seasonal precipitation, sea-surface temperature and 2-metre temperature forecasts, including anomaly correlation, skill scores and error metrics.",
+           mr: "ऋतुकालीन पाऊस, समुद्र-पृष्ठ तापमान आणि २ मीटर तापमान अंदाजांच्या deterministic पडताळणीसाठी Python कार्यप्रवाह; anomaly correlation, skill scores आणि error metrics."}
+    tags: ["Python", "Forecast verification", "Precipitation"]
+    url: "https://github.com/arvindrspagire/Seasonal-Forecast-Verification"
+  - title: {en: "Extreme rainfall event analysis", mr: "अतिवृष्टी घटना विश्लेषण"}
+    text: {en: "Open scripts for rainfall-event analysis, seasonal climatology and related diagnostics.",
+           mr: "पाऊस घटना विश्लेषण, ऋतुनिहाय climatology आणि संबंधित निदानासाठी खुले scripts."}
+    tags: ["Python", "Extreme rainfall", "Climate analysis"]
+    url: "https://github.com/arvindrspagire/catastrophic_rainfall_events"
+  - title: {en: "Operational AI rainfall forecast", mr: "कार्यरत AI पाऊस अंदाज"}
+    text: {en: "Public demonstration of an automated Maharashtra rainfall forecast and weather communication workflow.",
+           mr: "महाराष्ट्रासाठी स्वयंचलित पाऊस अंदाज आणि हवामान माहिती कार्यप्रवाहाचे सार्वजनिक प्रात्यक्षिक."}
+    tags: ["AI forecast", "Operational workflow", "Maharashtra"]
+    url: "https://arvindrspagire.github.io/forecast/"
 
 # Publications: references stay in English (academic practice). type: journal | preprint | article | report | conference
 # doi: write only the DOI number (https://doi.org/ is added automatically)

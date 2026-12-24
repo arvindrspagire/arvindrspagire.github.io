@@ -70,4 +70,20 @@
     </div>
   </div>
 </section>
+
+{% if site.projects %}
+<section class="block">
+  <h2>{{ t("Selected projects and code", "निवडक प्रकल्प व कोड") }}</h2>
+  <div class="themes">
+    {% for p in site.projects %}
+    <article class="theme">
+      <h3>{{ p.title | t }}</h3>
+      <p>{{ p.text | t }}</p>
+      {% if p.tags %}<p class="theme-tags">{% for x in p.tags %}<span>{{ x }}</span>{% endfor %}</p>{% endif %}
+      <a class="theme-link" href="{{ p.url }}" rel="noopener" target="_blank">{{ t("View project and code", "प्रकल्प व कोड पाहा") }} →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}
